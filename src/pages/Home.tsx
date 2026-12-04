@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -20,20 +20,21 @@ import {
   X,
 } from "lucide-react";
 
+// Authentic WhatsApp Custom SVG Icon
 function WhatsAppIcon({
   fill = "currentColor",
-  size = 20,
+  className = "w-5 h-5",
 }: {
   fill?: string;
-  size?: number;
+  className?: string;
 }) {
   return (
     <svg
       viewBox="0 0 24 24"
-      width={size}
-      height={size}
+      width="22"
+      height="22"
       fill={fill}
-      aria-hidden="true"
+      className={className}
       xmlns="http://www.w3.org/2000/svg"
     >
       <path d="M12.031 2C6.516 2 2.029 6.488 2.029 12.003c0 1.838.498 3.565 1.365 5.048L2 22l5.083-1.332A9.97 9.97 0 0 0 12.031 22C17.546 22 22.03 17.514 22.03 12.003 22.03 6.488 17.546 2 12.031 2zm0 18.239a8.21 8.21 0 0 1-4.225-1.168l-.303-.18-3.024.793.807-2.949-.197-.314a8.214 8.214 0 0 1-1.258-4.418c0-4.544 3.696-8.24 8.24-8.24 4.544 0 8.24 3.696 8.24 8.24 0 4.544-3.696 8.24-8.24 8.24zm4.518-6.177c-.248-.124-1.464-.722-1.691-.805-.227-.082-.393-.124-.558.124-.165.248-.64.805-.784.97-.145.165-.289.186-.537.062-.248-.124-1.047-.386-1.994-1.23-.737-.657-1.235-1.47-1.38-1.718-.145-.248-.015-.382.109-.505.111-.111.248-.289.372-.434.124-.145.165-.248.248-.413.082-.165.041-.31-.021-.434-.062-.124-.558-1.343-.765-1.84-.201-.483-.406-.417-.558-.425l-.475-.008c-.165 0-.434.062-.661.31-.227.248-.868.848-.868 2.067s.888 2.397 1.012 2.562c.124.165 1.748 2.669 4.234 3.742.592.255 1.054.408 1.414.522.595.189 1.137.162 1.565.098.477-.071 1.464-.599 1.671-1.178.207-.579.207-1.074.145-1.178-.062-.104-.227-.165-.475-.289z" />
@@ -41,69 +42,7 @@ function WhatsAppIcon({
   );
 }
 
-// Click-to-load YouTube Facade: avoids ~1.5MB of YouTube scripts on initial load
-function VideoFacade({
-  videoId,
-  title,
-  badge,
-  fallbackSrc,
-}: {
-  videoId: string;
-  title: string;
-  badge: string;
-  fallbackSrc: string;
-}) {
-  const [loaded, setLoaded] = useState(false);
-  const [imgSrc, setImgSrc] = useState(
-    `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`
-  );
-
-  if (loaded) {
-    return (
-      <div className="video-frame">
-        <iframe
-          src={`https://www.youtube.com/embed/${videoId}?autoplay=1`}
-          title={title}
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowFullScreen
-        />
-      </div>
-    );
-  }
-
-  return (
-    <div className="video-frame">
-      <button
-        type="button"
-        className="video-facade-btn"
-        onClick={() => setLoaded(true)}
-        aria-label={`Play video: ${title}`}
-      >
-        <img
-          src={imgSrc}
-          alt={title}
-          loading="lazy"
-          decoding="async"
-          referrerPolicy="no-referrer"
-          onError={() => {
-            if (imgSrc !== fallbackSrc) setImgSrc(fallbackSrc);
-          }}
-        />
-        <span className="video-scrim">
-          <span className="video-play-circle">
-            <Play size={22} fill="currentColor" style={{ marginLeft: 2 }} />
-          </span>
-        </span>
-        <span className="video-badge">
-          <Play size={12} fill="currentColor" /> {badge}
-        </span>
-      </button>
-    </div>
-  );
-}
-
 const phoneNumber = "9420983371";
-const formattedPhone = "94209 83371";
 const whatsappUrl = `https://wa.me/91${phoneNumber}?text=${encodeURIComponent(
   "Hello Bagayatdar Farmstay, I would like to enquire about a stay."
 )}`;
@@ -113,34 +52,34 @@ const shareWhatsAppUrl = `https://api.whatsapp.com/send?text=${encodeURIComponen
   "Check out Bagayatdar Farm Stay in Konkan — quiet cottages, areca palms & wood-fire meals! Look at this: https://ais-pre-4spw36gbwtcga6baom34yi-37577800825.asia-southeast1.run.app"
 )}`;
 
-// Optimized local WebP assets (total 273 KB across all 5 authentic photos)
+// ONLY authentic photographs from Bagayatdar Farmstay
 const galleryImages = [
   {
-    src: "/images/signboard.webp",
+    src: "https://customer-assets-39nsmqrw.emergentagent.net/job_74382471-2196-4f20-9d51-0ab7307284d2/artifacts/uy8rxc85_Screenshot%202026-09-27%20112057.png",
     alt: "Bagayatdar Farmstay signboard in the warm evening light",
     title: "A sign to slow down",
     caption: "The blue sign that welcomes you home.",
   },
   {
-    src: "/images/evenings.webp",
+    src: "https://customer-assets-39nsmqrw.emergentagent.net/job_74382471-2196-4f20-9d51-0ab7307284d2/artifacts/9n356unv_Screenshot%202026-09-27%20112022.png",
     alt: "Guests gathered in the traditional open farmstay space",
     title: "Evenings together",
     caption: "Stories, chai and the soft Konkan night.",
   },
   {
-    src: "/images/welcome.webp",
+    src: "https://customer-assets-39nsmqrw.emergentagent.net/job_74382471-2196-4f20-9d51-0ab7307284d2/artifacts/j1jplk41_Screenshot%202026-09-27%20110244.png",
     alt: "Guest beside the Bagayatdar Farmstay sign",
     title: "A warm welcome",
     caption: "The little details make the stay yours.",
   },
   {
-    src: "/images/verandah.webp",
+    src: "https://customer-assets-39nsmqrw.emergentagent.net/job_74382471-2196-4f20-9d51-0ab7307284d2/artifacts/e67aiys4_Screenshot%202026-09-27%20110229.png",
     alt: "Wooden loungers and chairs on the quiet farmstay verandah",
     title: "Room to breathe",
     caption: "Unhurried afternoons under a thatched roof.",
   },
   {
-    src: "/images/landscape.webp",
+    src: "https://customer-assets-39nsmqrw.emergentagent.net/job_74382471-2196-4f20-9d51-0ab7307284d2/artifacts/fi5ahut7_Screenshot%202026-09-27%20110205.png",
     alt: "Green Konkan landscape with a small moss-covered shrine",
     title: "The land around us",
     caption: "Walk out into a living, rain-washed landscape.",
@@ -152,6 +91,7 @@ const navItems = [
   ["Stay", "stay"],
   ["Gallery", "gallery"],
   ["Videos", "videos"],
+  ["Experiences", "experiences"],
   ["Visit", "visit"],
 ] as const;
 
@@ -163,18 +103,8 @@ export default function Home() {
 
   const closeMenu = () => setMenuOpen(false);
 
-  useEffect(() => {
-    if (!selectedImage) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSelectedImage(null);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [selectedImage]);
-
   return (
     <div className="site-shell" data-testid="home-page">
-      {/* 3-Zone Top Bar */}
       <header className="site-header" data-testid="site-header">
         <div className="header-inner">
           <a
@@ -183,12 +113,12 @@ export default function Home() {
             onClick={closeMenu}
             data-testid="brand-home-link"
           >
-            <span className="brand-initial" aria-hidden="true">
-              B
+            <span className="brand-initial">B</span>
+            <span>
+              <strong>BAGAYATDAR</strong>
+              <small>FARM STAY · KONKAN</small>
             </span>
-            <span>BAGAYATDAR</span>
           </a>
-
           <nav
             className={`desktop-nav ${menuOpen ? "mobile-nav-open" : ""}`}
             aria-label="Main navigation"
@@ -204,157 +134,122 @@ export default function Home() {
                 {label}
               </a>
             ))}
-            <div className="mobile-drawer-actions">
-              <a
-                className="mobile-drawer-btn"
-                style={{ background: "#0f766e", color: "#fff" }}
-                href={whatsappUrl}
-                target="_blank"
-                rel="noreferrer"
-                onClick={closeMenu}
-              >
-                <WhatsAppIcon size={17} /> Chat on WhatsApp ({formattedPhone})
-              </a>
-              <a
-                className="mobile-drawer-btn"
-                style={{
-                  border: "1px solid rgba(27, 67, 50, 0.25)",
-                  color: "#1b4332",
-                }}
-                href={instagramUrl}
-                target="_blank"
-                rel="noreferrer"
-                onClick={closeMenu}
-              >
-                <Instagram size={16} /> @bagayatdarfarmstay
-              </a>
-            </div>
+            <a
+              className="header-whatsapp"
+              href={whatsappUrl}
+              target="_blank"
+              rel="noreferrer"
+              data-testid="header-whatsapp-link"
+            >
+              <WhatsAppIcon className="w-4 h-4" fill="currentColor" />
+              <span>Call / WhatsApp: 9420983371</span>
+            </a>
+            <a
+              className="header-instagram"
+              href={instagramUrl}
+              target="_blank"
+              rel="noreferrer"
+              data-testid="header-instagram-link"
+              title="Follow @bagayatdarfarmstay on Instagram"
+            >
+              <Instagram size={14} />
+              <span>Instagram</span>
+            </a>
           </nav>
-
           <div className="header-actions">
             <a
-              className="header-cta"
+              className="header-phone"
+              href={`tel:${phoneNumber}`}
+              data-testid="header-phone-link"
+            >
+              <PhoneCall size={15} />
+              <span>9420983371</span>
+            </a>
+            <a
+              className="button button-dark header-book-button"
               href={whatsappUrl}
               target="_blank"
               rel="noreferrer"
               data-testid="header-book-button"
             >
-              Book Stay <ArrowUpRight size={15} />
+              Book on WhatsApp <ArrowUpRight size={16} />
             </a>
             <button
               className="menu-button"
               type="button"
               onClick={() => setMenuOpen((open) => !open)}
-              aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-              aria-expanded={menuOpen}
+              aria-label="Toggle navigation"
               data-testid="mobile-menu-button"
             >
-              {menuOpen ? <X size={20} /> : <Menu size={20} />}
+              {menuOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
           </div>
         </div>
       </header>
 
       <main id="top">
-        {/* Split Editorial Hero (Fast LCP, Crisp Authentic Framing) */}
         <section className="hero-section" data-testid="hero-section">
-          <div className="page-width hero-grid">
-            <div className="hero-text-col">
-              <p className="eyebrow eyebrow-light" data-testid="hero-eyebrow">
-                Zolambe, Sindhudurg · Konkan Farm Stay
-              </p>
-              <h1 data-testid="hero-heading">
-                Come back to <em>the land.</em>
-              </h1>
-              <p className="hero-copy" data-testid="hero-description">
-                Stay among areca palms, red earth and the kind of quiet you
-                carry home.
-              </p>
-              <div className="hero-actions" data-testid="hero-actions">
-                <a
-                  className="button button-terracotta"
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  data-testid="hero-book-button"
-                >
-                  Book via WhatsApp <ArrowUpRight size={17} />
-                </a>
-                <a
-                  className="button button-outline-light"
-                  href="#story"
-                  data-testid="hero-story-button"
-                >
-                  Explore the stay <ArrowDownRight size={17} />
-                </a>
-              </div>
-              <div className="hero-meta-strip" data-testid="hero-location">
-                <span>18° 20&apos; N · 73° 55&apos; E</span>
-                <span className="hero-meta-sep" aria-hidden="true">
-                  /
-                </span>
-                <span>Western Ghats, Maharashtra</span>
-                <span className="hero-meta-sep" aria-hidden="true">
-                  /
-                </span>
-                <span>Direct family host</span>
-              </div>
+          <div className="hero-backdrop" />
+          <div className="hero-content page-width">
+            <p className="eyebrow eyebrow-light" data-testid="hero-eyebrow">
+              A farm stay in Konkan
+            </p>
+            <h1 data-testid="hero-heading">
+              Come back to <em>the land.</em>
+            </h1>
+            <p className="hero-copy" data-testid="hero-description">
+              Stay among areca palms, red earth and the kind of quiet you carry
+              home.
+            </p>
+            <div className="hero-actions" data-testid="hero-actions">
+              <a
+                className="button button-terracotta"
+                href={whatsappUrl}
+                target="_blank"
+                rel="noreferrer"
+                data-testid="hero-book-button"
+              >
+                Book on WhatsApp <ArrowUpRight size={17} />
+              </a>
+              <a
+                className="button button-outline-light"
+                href="#story"
+                data-testid="hero-story-button"
+              >
+                Discover Bagayatdar <ArrowDownRight size={17} />
+              </a>
             </div>
 
-            <div className="hero-media-col">
-              <div className="hero-frame-primary">
-                <img
-                  src="/images/signboard.webp"
-                  alt="Hand-painted Bagayatdar Farmstay wooden signboard against terracotta mud pillars"
-                  fetchPriority="high"
-                  loading="eager"
-                  decoding="sync"
-                  referrerPolicy="no-referrer"
-                />
-              </div>
-              <div className="hero-frame-secondary-stack">
-                <div className="hero-frame-secondary">
-                  <img
-                    src="/images/landscape.webp"
-                    alt="Lush green Konkan landscape and moss-covered shrine in Zolambe"
-                    fetchPriority="high"
-                    loading="eager"
-                    decoding="async"
-                    referrerPolicy="no-referrer"
-                  />
-                </div>
-                <div className="hero-caption-card">
-                  <strong>Unhurried Konkan living</strong>
-                  <span>
-                    Heritage mud cottages, wood-fired meals, and forest trails
-                    near Sawantwadi.
-                  </span>
-                </div>
-              </div>
+            <div className="hero-bottom-line" data-testid="hero-location">
+              <span>
+                Scroll to wander <ArrowDownRight size={15} />
+              </span>
+              <span>
+                18° 20' N · 73° 55' E<br />
+                Western Ghats · Maharashtra
+              </span>
             </div>
           </div>
         </section>
 
-        {/* Story */}
         <section
-          className="story-section page-width section-grid lazy-section"
+          className="story-section page-width section-grid"
           id="story"
           data-testid="story-section"
         >
-          <div data-testid="story-image">
-            <div className="media-frame">
-              <img
-                src="/images/landscape.webp"
-                alt="Green Konkan landscape with a small moss-covered shrine"
-                loading="lazy"
-                decoding="async"
-                referrerPolicy="no-referrer"
-              />
-            </div>
-            <div className="media-caption-bar">
-              <span>Zolambe · Since the soil remembers</span>
-              <span>Rain-washed foothills</span>
-            </div>
+          <div
+            className="story-image-wrap image-reveal"
+            data-testid="story-image"
+          >
+            <img
+              src="https://customer-assets-39nsmqrw.emergentagent.net/job_74382471-2196-4f20-9d51-0ab7307284d2/artifacts/fi5ahut7_Screenshot%202026-09-27%20110205.png"
+              alt="Green Konkan landscape with a small moss-covered shrine"
+            />
+            <span className="image-note">
+              Since the soil
+              <br />
+              <em>remembers</em>
+            </span>
           </div>
           <div className="story-copy" data-testid="story-copy">
             <p className="eyebrow">Welcome to Bagayatdar</p>
@@ -372,16 +267,13 @@ export default function Home() {
               thoughtful comfort and a place that lets you be fully present.
             </p>
             <a className="text-link" href="#visit" data-testid="story-read-link">
-              Plan your visit <ArrowUpRight size={16} />
+              Read our story <ArrowUpRight size={16} />
             </a>
           </div>
         </section>
 
-        {/* The Bagayatdar Way */}
-        <section
-          className="way-section section-sand lazy-section"
-          data-testid="way-section"
-        >
+        {/* The Bagayatdar Way using ONLY authentic Farmstay photos */}
+        <section className="way-section section-sand" data-testid="way-section">
           <div className="page-width">
             <div className="section-intro" data-testid="way-intro">
               <div>
@@ -398,25 +290,25 @@ export default function Home() {
                   "01",
                   "Heritage mud cottages",
                   "Earth, lime, timber and quiet corners made for unhurried days.",
-                  "/images/verandah.webp",
+                  "https://customer-assets-39nsmqrw.emergentagent.net/job_74382471-2196-4f20-9d51-0ab7307284d2/artifacts/e67aiys4_Screenshot%202026-09-27%20110229.png",
                 ],
                 [
                   "02",
                   "Areca & spice forest",
                   "Walk beneath a living canopy where every season has its own scent.",
-                  "/images/landscape.webp",
+                  "https://customer-assets-39nsmqrw.emergentagent.net/job_74382471-2196-4f20-9d51-0ab7307284d2/artifacts/fi5ahut7_Screenshot%202026-09-27%20110205.png",
                 ],
                 [
                   "03",
                   "A true digital pause",
                   "Trade notifications for bird calls, long conversations and deep sleep.",
-                  "/images/evenings.webp",
+                  "https://customer-assets-39nsmqrw.emergentagent.net/job_74382471-2196-4f20-9d51-0ab7307284d2/artifacts/9n356unv_Screenshot%202026-09-27%20112022.png",
                 ],
                 [
                   "04",
-                  "Konkan warmth & hospitality",
-                  "Generous homemade meals and heartfelt family warmth from the moment you arrive.",
-                  "/images/welcome.webp",
+                  "Food from the fire",
+                  "Simple, generous meals shaped by the farm, the coast and the season.",
+                  "https://customer-assets-39nsmqrw.emergentagent.net/job_74382471-2196-4f20-9d51-0ab7307284d2/artifacts/j1jplk41_Screenshot%202026-09-27%20110244.png",
                 ],
               ].map(([number, title, copy, image]) => (
                 <article
@@ -425,23 +317,17 @@ export default function Home() {
                   data-testid={`way-card-${number}`}
                 >
                   <div className="way-image">
-                    <img
-                      src={image}
-                      alt={title}
-                      loading="lazy"
-                      decoding="async"
-                      referrerPolicy="no-referrer"
-                    />
+                    <img src={image} alt={title} />
                   </div>
                   <div className="way-card-body">
-                    <span className="card-number">{number}.</span>
+                    <span className="card-number">{number}</span>
                     <h3>{title}</h3>
                     <p>{copy}</p>
                     <a
                       href="#experiences"
                       data-testid={`way-card-${number}-link`}
                     >
-                      Explore experiences <ChevronRight size={15} />
+                      Find your way in <ChevronRight size={15} />
                     </a>
                   </div>
                 </article>
@@ -450,13 +336,12 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Stay */}
         <section
-          className="stay-section page-width section-grid lazy-section"
+          className="stay-section page-width section-grid reverse-grid"
           id="stay"
           data-testid="stay-section"
         >
-          <div className="stay-copy" data-testid="stay-copy">
+          <div className="story-copy" data-testid="stay-copy">
             <p className="eyebrow">Your room in the landscape</p>
             <h2>
               Sleep close <em>to the earth.</em>
@@ -468,13 +353,13 @@ export default function Home() {
             </p>
             <div className="stay-details">
               <span>
-                <Wind size={17} /> Natural airflow
+                <Wind size={18} /> Natural airflow
               </span>
               <span>
-                <Leaf size={17} /> Local materials
+                <Leaf size={18} /> Local materials
               </span>
               <span>
-                <Coffee size={17} /> Farm breakfast
+                <Coffee size={18} /> Farm breakfast
               </span>
             </div>
             <a
@@ -484,29 +369,28 @@ export default function Home() {
               rel="noreferrer"
               data-testid="stay-book-link"
             >
-              Check cottage availability <ArrowUpRight size={16} />
+              View our stays on WhatsApp <ArrowUpRight size={16} />
             </a>
           </div>
-          <div className="stay-image-col" data-testid="stay-image">
-            <div className="media-frame">
-              <img
-                src="/images/verandah.webp"
-                alt="Quiet mud cottage verandah with wooden loungers under thatched roof"
-                loading="lazy"
-                decoding="async"
-                referrerPolicy="no-referrer"
-              />
-            </div>
-            <div className="media-caption-bar">
-              <span>Verandah & thatched roof</span>
-              <span>Stay slow</span>
-            </div>
+          <div
+            className="stay-image-wrap image-reveal"
+            data-testid="stay-image"
+          >
+            <img
+              src="https://customer-assets-39nsmqrw.emergentagent.net/job_74382471-2196-4f20-9d51-0ab7307284d2/artifacts/e67aiys4_Screenshot%202026-09-27%20110229.png"
+              alt="A warm, traditional mud cottage verandah surrounded by green"
+            />
+            <span className="image-stamp">
+              Stay
+              <br />
+              slow
+            </span>
           </div>
         </section>
 
-        {/* Seasons */}
+        {/* Clean Typographic Season Section without any random images */}
         <section
-          className="season-section page-width lazy-section"
+          className="season-section page-width"
           data-testid="season-section"
         >
           <div className="section-intro compact-intro">
@@ -553,9 +437,9 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Gallery */}
+        {/* Authentic Gallery with Instagram banner */}
         <section
-          className="gallery-section section-sand lazy-section"
+          className="gallery-section section-sand"
           id="gallery"
           data-testid="gallery-section"
         >
@@ -573,20 +457,15 @@ export default function Home() {
               </p>
             </div>
 
-            <div
-              className="gallery-instagram-row"
-              data-testid="gallery-instagram-banner"
-            >
+            {/* Instagram Banner */}
+            <div className="gallery-instagram-banner" data-testid="gallery-instagram-banner">
               <div className="gallery-instagram-info">
-                <div className="instagram-icon-box" aria-hidden="true">
-                  <Instagram size={19} />
+                <div className="instagram-avatar-ring">
+                  <Instagram size={20} />
                 </div>
                 <div>
-                  <strong>@bagayatdarfarmstay</strong>
-                  <small>
-                    Daily glimpses from the palms, wood-fire cooking & guest
-                    stories
-                  </small>
+                  <strong>@bagayatdarfarmstay on Instagram</strong>
+                  <small>Stories from the areca palms, daily chulha cooking & guest reels</small>
                 </div>
               </div>
               <a
@@ -596,7 +475,7 @@ export default function Home() {
                 className="instagram-follow-btn"
                 data-testid="gallery-instagram-follow-btn"
               >
-                View on Instagram <ArrowUpRight size={15} />
+                Follow on Instagram <ArrowUpRight size={15} />
               </a>
             </div>
 
@@ -608,15 +487,9 @@ export default function Home() {
                   type="button"
                   onClick={() => setSelectedImage(image)}
                   data-testid={`gallery-image-${index + 1}`}
-                  aria-label={`Open photo: ${image.title}`}
+                  aria-label={`Open ${image.title}`}
                 >
-                  <img
-                    src={image.src}
-                    alt={image.alt}
-                    loading="lazy"
-                    decoding="async"
-                    referrerPolicy="no-referrer"
-                  />
+                  <img src={image.src} alt={image.alt} loading="eager" />
                   <span className="gallery-overlay">
                     <strong>{image.title}</strong>
                     <small>{image.caption}</small>
@@ -627,9 +500,8 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Videos (Fast Click-to-Load Facade) */}
         <section
-          className="videos-section page-width lazy-section"
+          className="videos-section page-width"
           id="videos"
           data-testid="videos-section"
         >
@@ -644,12 +516,19 @@ export default function Home() {
           </div>
           <div className="video-grid">
             <article className="video-card" data-testid="video-card-1">
-              <VideoFacade
-                videoId="m_KfsUcL9t4"
-                title="Bagayatdar Farmstay Restoration and Tour"
-                badge="Film 01"
-                fallbackSrc="/images/verandah.webp"
-              />
+              <div className="video-frame">
+                <iframe
+                  src="https://www.youtube.com/embed/m_KfsUcL9t4"
+                  title="Bagayatdar Farmstay Restoration and Tour"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  data-testid="video-embed-1"
+                />
+                <span className="video-badge">
+                  <Play size={13} fill="currentColor" /> Film one
+                </span>
+              </div>
               <div className="video-copy">
                 <h3>Bagayatdar Farmstay Restoration & Tour</h3>
                 <p>
@@ -659,12 +538,19 @@ export default function Home() {
               </div>
             </article>
             <article className="video-card" data-testid="video-card-2">
-              <VideoFacade
-                videoId="Pnfg8HPzdWM"
-                title="A Day in Konkan Farmstay Experience and Food Forest"
-                badge="Film 02"
-                fallbackSrc="/images/landscape.webp"
-              />
+              <div className="video-frame">
+                <iframe
+                  src="https://www.youtube.com/embed/Pnfg8HPzdWM"
+                  title="A Day in Konkan Farmstay Experience and Food Forest"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  data-testid="video-embed-2"
+                />
+                <span className="video-badge">
+                  <Play size={13} fill="currentColor" /> Film two
+                </span>
+              </div>
               <div className="video-copy">
                 <h3>A Day in Konkan — Farmstay Experience</h3>
                 <p>
@@ -676,9 +562,8 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Experiences */}
         <section
-          className="experiences-section section-dark lazy-section"
+          className="experiences-section section-dark"
           id="experiences"
           data-testid="experiences-section"
         >
@@ -730,7 +615,7 @@ export default function Home() {
                     key={title as string}
                     data-testid={`experience-card-${index + 1}`}
                   >
-                    <ExperienceIcon size={24} aria-hidden="true" />
+                    <ExperienceIcon size={25} />
                     <h3>{title as string}</h3>
                     <p>{copy as string}</p>
                   </article>
@@ -740,9 +625,8 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Visit */}
         <section
-          className="visit-section page-width lazy-section"
+          className="visit-section page-width"
           id="visit"
           data-testid="visit-section"
         >
@@ -765,34 +649,30 @@ export default function Home() {
                 rel="noreferrer"
                 data-testid="visit-book-button"
               >
-                Book via WhatsApp <ArrowUpRight size={17} />
+                Book your stay on WhatsApp <ArrowUpRight size={17} />
               </a>
               <a
                 className="text-link"
                 href={`tel:${phoneNumber}`}
                 data-testid="visit-phone-link"
               >
-                <PhoneCall size={15} /> Call {formattedPhone}
+                <PhoneCall size={16} /> Call {phoneNumber}
               </a>
               <a
                 className="text-link"
                 href={shareWhatsAppUrl}
                 target="_blank"
                 rel="noreferrer"
+                style={{ color: "#0f766e" }}
               >
-                <Share2 size={15} /> Share on WhatsApp
+                <Share2 size={16} /> Share with Friends on WhatsApp
               </a>
             </div>
           </div>
-
           <div className="contact-card" data-testid="contact-card">
-            <div className="contact-card-header">
-              <div>
-                <p className="eyebrow">Come find us</p>
-                <h3>Zolambe, Fanaswadi</h3>
-              </div>
-              <MapPin size={22} aria-hidden="true" />
-            </div>
+            <MapPin size={22} />
+            <p className="eyebrow">Come find us</p>
+            <h3>Zolambe, Fanaswadi</h3>
             <p>
               Near Shree Dattmandir
               <br />
@@ -800,26 +680,26 @@ export default function Home() {
               <br />
               Maharashtra
             </p>
-            <div className="contact-links">
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="contact-link-row"
-                data-testid="contact-whatsapp-link"
-              >
-                <WhatsAppIcon size={17} />
-                <span>WhatsApp: {formattedPhone}</span>
-              </a>
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="contact-whatsapp"
+              data-testid="contact-whatsapp-link"
+            >
+              <WhatsAppIcon fill="currentColor" />
+              <span>Call / WhatsApp: {phoneNumber}</span>
+            </a>
+            <div style={{ marginTop: "14px", paddingTop: "14px", borderTop: "1px dashed #d6ccbe", display: "flex", flexDirection: "column", gap: "8px" }}>
               <a
                 href={instagramUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="contact-link-row"
+                className="contact-instagram"
                 data-testid="contact-instagram-link"
               >
-                <Instagram size={17} />
-                <span>@bagayatdarfarmstay</span>
+                <Instagram size={15} />
+                <span>Instagram: @bagayatdarfarmstay ↗</span>
               </a>
             </div>
           </div>
@@ -834,19 +714,17 @@ export default function Home() {
               href="#top"
               data-testid="footer-brand-link"
             >
-              <span className="brand-initial" aria-hidden="true">
-                B
+              <span className="brand-initial">B</span>
+              <span>
+                <strong>BAGAYATDAR</strong>
+                <small>FARM STAY · KONKAN</small>
               </span>
-              <span>BAGAYATDAR</span>
             </a>
-            <p className="footer-note">
-              A quiet Konkan farm stay rooted in mud cottages, areca palms, and
-              wood-fire hospitality.
-            </p>
+            <p className="footer-note">A quiet place to return to yourself.</p>
           </div>
           <div className="footer-links">
             <span className="eyebrow eyebrow-light">Wander around</span>
-            {navItems.map(([label, id]) => (
+            {navItems.slice(0, 5).map(([label, id]) => (
               <a href={`#${id}`} key={id} data-testid={`footer-${id}-link`}>
                 {label}
               </a>
@@ -855,7 +733,7 @@ export default function Home() {
           <div className="footer-contact">
             <span className="eyebrow eyebrow-light">Reach out</span>
             <a href={`tel:${phoneNumber}`} data-testid="footer-phone-link">
-              Call: {formattedPhone}
+              {phoneNumber}
             </a>
             <a
               href={whatsappUrl}
@@ -863,15 +741,16 @@ export default function Home() {
               rel="noreferrer"
               data-testid="footer-whatsapp-link"
             >
-              WhatsApp Enquiry
+              Call / WhatsApp: {phoneNumber}
             </a>
             <a
               href={instagramUrl}
               target="_blank"
               rel="noreferrer"
               data-testid="footer-instagram-link"
+              style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
             >
-              @bagayatdarfarmstay
+              <Instagram size={14} /> Instagram: @bagayatdarfarmstay
             </a>
             <p>Zolambe, Sindhudurg, Maharashtra</p>
           </div>
@@ -884,35 +763,24 @@ export default function Home() {
         </div>
       </footer>
 
-      {/* Modernized Floating Contact Dock (Call + WhatsApp) */}
-      <div className="floating-contact-dock" role="region" aria-label="Quick contact">
-        <a
-          className="dock-call-btn"
-          href={`tel:${phoneNumber}`}
-          aria-label={`Call ${formattedPhone}`}
-          title={`Call ${formattedPhone}`}
-          data-testid="sticky-call-btn"
-        >
-          <PhoneCall size={17} />
-        </a>
-        <a
-          className="dock-whatsapp-btn"
-          href={whatsappUrl}
-          target="_blank"
-          rel="noreferrer"
-          data-testid="whatsapp-sticky-btn"
-          aria-label={`Chat on WhatsApp with Bagayatdar Farmstay (${formattedPhone})`}
-        >
-          <span className="dock-wa-badge" aria-hidden="true">
-            <WhatsAppIcon size={17} />
-          </span>
-          <span className="dock-wa-text">
-            <span className="dock-wa-label">WhatsApp</span>
-            <span className="dock-wa-number">{formattedPhone}</span>
-          </span>
-          <ArrowUpRight size={15} className="dock-wa-arrow" aria-hidden="true" />
-        </a>
-      </div>
+      {/* Floating Sticky Pill - Exact match with user's uploaded screenshot */}
+      <a
+        className="whatsapp-sticky"
+        href={whatsappUrl}
+        target="_blank"
+        rel="noreferrer"
+        data-testid="whatsapp-sticky-btn"
+        aria-label="Call or Chat on WhatsApp with Bagayatdar Farmstay: 9420983371"
+      >
+        <span className="whatsapp-icon">
+          <WhatsAppIcon fill="#0f766e" />
+        </span>
+        <span>
+          <strong>CALL / WHATSAPP</strong>
+          <small>9420983371</small>
+        </span>
+        <ArrowUpRight size={17} />
+      </a>
 
       {/* Lightbox for Gallery */}
       {selectedImage && (
@@ -922,9 +790,6 @@ export default function Home() {
           aria-modal="true"
           aria-label={selectedImage.title}
           data-testid="gallery-lightbox"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setSelectedImage(null);
-          }}
         >
           <button
             className="lightbox-close"
@@ -933,18 +798,17 @@ export default function Home() {
             aria-label="Close image"
             data-testid="gallery-lightbox-close"
           >
-            <X size={20} />
+            <X size={22} />
           </button>
           <div className="lightbox-content">
             <img
               src={selectedImage.src}
               alt={selectedImage.alt}
-              decoding="async"
-              referrerPolicy="no-referrer"
               data-testid="gallery-lightbox-image"
             />
             <p>
-              {selectedImage.title} <span>— {selectedImage.caption}</span>
+              {selectedImage.title}{" "}
+              <span>— {selectedImage.caption}</span>
             </p>
           </div>
         </div>
