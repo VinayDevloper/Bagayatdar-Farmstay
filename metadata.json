@@ -1,0 +1,8 @@
+{
+  "name": "Bagayatdar Farm Stay | Konkan",
+  "description": "Bagayatdar Farm Stay — a quiet, nature-rooted stay among areca palms, red earth and the slow rhythm of Konkan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
