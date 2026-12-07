@@ -21,7 +21,6 @@ import {
   Compass,
   MapPin,
   Navigation,
-  RefreshCw,
   Star,
 } from "lucide-react";
 
@@ -34,16 +33,51 @@ const GOOGLE_MAPS_EMBED_URL = `https://maps.google.com/maps?q=${encodeURICompone
   PLACE_SEARCH_QUERY
 )}&t=&z=15&ie=UTF8&iwloc=A&output=embed`;
 
-export interface PlaceReviewItem {
+interface GuestTestimonial {
   id: string;
   authorName: string;
-  authorUri: string | null;
-  authorPhotoUri: string | null;
-  rating: number | null;
-  relativeTime: string | null;
+  stayLabel: string;
+  rating: number;
   text: string;
-  googleMapsUri: string | null;
 }
+
+const GUEST_TESTIMONIALS: readonly GuestTestimonial[] = [
+  {
+    id: "dattaram-vaze",
+    authorName: "Dattaram Vaze",
+    stayLabel: "Farmstay Guest",
+    rating: 5,
+    text: "A Truly Beautiful Experience at Bagayatdar Farm Stay, Zolambe! Today, I had the pleasure of visiting Bagayatdar Farm Stay, Zolambe — my native place — and the experience was truly heartwarming and refreshing.",
+  },
+  {
+    id: "yash-yp",
+    authorName: "Yash Yp",
+    stayLabel: "Farmstay Guest",
+    rating: 5,
+    text: "Must Go :) Bagayatdar Farmstay is a truly beautiful escape into authentic Konkan life. Run by Omkar Gawade and his brother Suraj Gawade, the place offers a rare blend of warm hospitality, heritage, nature...",
+  },
+  {
+    id: "mauli",
+    authorName: "Mauli",
+    stayLabel: "Farmstay Guest",
+    rating: 5,
+    text: "Our 2 days stay at Bagayatdar Farmstay was truly refreshing and memorable. 100 years old Bagayatdar farmstay MudHouse surrounded by greenery, making it an ideal escape from the hustle of city life.",
+  },
+  {
+    id: "preity-gurjar",
+    authorName: "Preity Gurjar",
+    stayLabel: "Farmstay Guest",
+    rating: 5,
+    text: "Farm house surrounded by Areca nut & coconut plantation nestled in the dense lush green hills of western ghats. Sounds only of rains, birds, reptiles & silence of forest literally rejuvenate my soul.",
+  },
+  {
+    id: "gautam-wakharkar",
+    authorName: "Gautam Wakharkar",
+    stayLabel: "Farmstay Guest",
+    rating: 5,
+    text: "We had wonderful offbeat stay experience at Bagayatdar farm stay... Zolambe village is set in the Sahyadri side of Konkan... while traveller's flock to the beach towns like Malvan, Vengurla, Shiroda...",
+  },
+];
 
 export interface BagayatdarPlaceData {
   id: string | null;
@@ -53,7 +87,6 @@ export interface BagayatdarPlaceData {
   rating: number | null;
   userRatingCount: number | null;
   googleMapsURI: string | null;
-  reviews: PlaceReviewItem[];
 }
 
 export type PlacesStatus =
@@ -66,7 +99,6 @@ export type PlacesStatus =
 interface PlacesContextValue {
   status: PlacesStatus;
   place: BagayatdarPlaceData | null;
-  errorMessage: string | null;
   hasMapsApiKey: boolean;
   retry: () => void;
 }
@@ -74,7 +106,6 @@ interface PlacesContextValue {
 const PlacesContext = createContext<PlacesContextValue>({
   status: "disabled",
   place: null,
-  errorMessage: null,
   hasMapsApiKey: false,
   retry: () => {},
 });
@@ -104,7 +135,6 @@ function PlacesDataLoader({ children }: { children: ReactNode }) {
 
   const [status, setStatus] = useState<PlacesStatus>("loading");
   const [place, setPlace] = useState<BagayatdarPlaceData | null>(null);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [retryCount, setRetryCount] = useState(0);
 
   const inFlightRef = useRef(false);
@@ -122,7 +152,6 @@ function PlacesDataLoader({ children }: { children: ReactNode }) {
     const onQuotaOrAuthFailure = () => {
       if (!isMountedRef.current) return;
       inFlightRef.current = false;
-      setErrorMessage("Live Google Maps service unavailable right now.");
       setStatus("error");
     };
     window.addEventListener("gmp-quota-exceeded", onQuotaOrAuthFailure);
@@ -135,7 +164,6 @@ function PlacesDataLoader({ children }: { children: ReactNode }) {
     if (isPlacesReady) return;
     const timer = window.setTimeout(() => {
       if (!isMountedRef.current || isPlacesReady) return;
-      setErrorMessage("Google Maps library timed out while loading.");
       setStatus("error");
     }, 8000);
     return () => {
@@ -146,7 +174,6 @@ function PlacesDataLoader({ children }: { children: ReactNode }) {
   const retry = useCallback(() => {
     lastFetchedKeyRef.current = null;
     inFlightRef.current = false;
-    setErrorMessage(null);
     setStatus("loading");
     setRetryCount((prev) => prev + 1);
   }, []);
@@ -162,7 +189,6 @@ function PlacesDataLoader({ children }: { children: ReactNode }) {
     inFlightRef.current = true;
     lastFetchedKeyRef.current = requestKey;
     setStatus("loading");
-    setErrorMessage(null);
 
     placesLib.Place.searchByText({
       textQuery: PLACE_SEARCH_QUERY,
@@ -173,7 +199,6 @@ function PlacesDataLoader({ children }: { children: ReactNode }) {
         "location",
         "rating",
         "userRatingCount",
-        "reviews",
         "googleMapsURI",
       ],
       maxResultCount: 1,
@@ -189,19 +214,6 @@ function PlacesDataLoader({ children }: { children: ReactNode }) {
           setStatus("empty");
           return;
         }
-
-        const mappedReviews: PlaceReviewItem[] = (firstPlace.reviews ?? [])
-          .filter((rev) => Boolean(rev.text || rev.originalText || rev.rating))
-          .map((rev, idx) => ({
-            id: `${firstPlace.id ?? "place"}-rev-${idx}`,
-            authorName: rev.authorAttribution?.displayName || "Guest",
-            authorUri: rev.authorAttribution?.uri ?? null,
-            authorPhotoUri: rev.authorAttribution?.photoURI ?? null,
-            rating: typeof rev.rating === "number" ? rev.rating : null,
-            relativeTime: rev.relativePublishTimeDescription ?? null,
-            text: (rev.text || rev.originalText || "").trim(),
-            googleMapsUri: rev.googleMapsURI ?? null,
-          }));
 
         setPlace({
           id: firstPlace.id ?? null,
@@ -219,7 +231,6 @@ function PlacesDataLoader({ children }: { children: ReactNode }) {
               ? firstPlace.userRatingCount
               : null,
           googleMapsURI: firstPlace.googleMapsURI ?? null,
-          reviews: mappedReviews,
         });
         setStatus("ready");
       })
@@ -228,9 +239,6 @@ function PlacesDataLoader({ children }: { children: ReactNode }) {
           window.dispatchEvent(new CustomEvent("gmp-quota-exceeded"));
         }
         if (!isMountedRef.current) return;
-        setErrorMessage(
-          "Could not load live Google place details right now."
-        );
         setStatus("error");
       })
       .finally(() => {
@@ -243,7 +251,6 @@ function PlacesDataLoader({ children }: { children: ReactNode }) {
       value={{
         status,
         place,
-        errorMessage,
         hasMapsApiKey: true,
         retry,
       }}
@@ -266,7 +273,6 @@ export function BagayatdarPlacesProvider({
         value={{
           status: "disabled",
           place: null,
-          errorMessage: null,
           hasMapsApiKey: false,
           retry: () => {},
         }}
@@ -301,33 +307,13 @@ function StarRow({ rating }: { rating: number }) {
   );
 }
 
-function ReviewAvatar({
-  name,
-  photoUri,
-}: {
-  name: string;
-  photoUri: string | null;
-}) {
-  const [imgFailed, setImgFailed] = useState(false);
+function TestimonialAvatar({ name }: { name: string }) {
   const initials = name
     .split(/\s+/)
     .filter(Boolean)
     .slice(0, 2)
     .map((part) => part[0]?.toUpperCase() ?? "")
     .join("");
-
-  if (photoUri && !imgFailed) {
-    return (
-      <img
-        src={photoUri}
-        alt={name}
-        className="review-avatar-img"
-        referrerPolicy="no-referrer"
-        loading="lazy"
-        onError={() => setImgFailed(true)}
-      />
-    );
-  }
 
   return (
     <span className="review-avatar-fallback" aria-hidden="true">
@@ -336,92 +322,8 @@ function ReviewAvatar({
   );
 }
 
-function ReviewCard({
-  review,
-  fallbackMapsUrl,
-}: {
-  review: PlaceReviewItem;
-  fallbackMapsUrl: string;
-}) {
-  const [expanded, setExpanded] = useState(false);
-  const isLong = review.text.length > 220;
-  const visibleText =
-    isLong && !expanded
-      ? `${review.text.slice(0, 220).trimEnd()}…`
-      : review.text;
-
-  return (
-    <article className="review-card" data-testid={`review-card-${review.id}`}>
-      <div className="review-card-top">
-        <div className="review-author">
-          <ReviewAvatar
-            name={review.authorName}
-            photoUri={review.authorPhotoUri}
-          />
-          <div>
-            {review.authorUri ? (
-              <a
-                href={review.authorUri}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="review-author-name"
-              >
-                {review.authorName}
-              </a>
-            ) : (
-              <strong className="review-author-name">
-                {review.authorName}
-              </strong>
-            )}
-            {review.relativeTime && (
-              <span className="review-meta">{review.relativeTime}</span>
-            )}
-          </div>
-        </div>
-        {review.rating !== null && (
-          <div className="review-rating-group">
-            <StarRow rating={review.rating} />
-            <span className="review-score-num">
-              {review.rating.toFixed(1)}
-            </span>
-          </div>
-        )}
-      </div>
-
-      {review.text ? (
-        <blockquote className="review-quote">
-          <p>{visibleText}</p>
-          {isLong && (
-            <button
-              type="button"
-              className="review-expand-btn"
-              onClick={() => setExpanded((prev) => !prev)}
-            >
-              {expanded ? "Show less" : "Read more"}
-            </button>
-          )}
-        </blockquote>
-      ) : (
-        <p className="review-rating-only">Rated on Google Maps</p>
-      )}
-
-      <div className="review-card-footer">
-        <span className="review-google-source">Posted on Google</span>
-        <a
-          href={review.googleMapsUri || fallbackMapsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="review-source-link"
-        >
-          View <ArrowUpRight size={13} />
-        </a>
-      </div>
-    </article>
-  );
-}
-
 export function CustomerReviewsSection() {
-  const { status, place, errorMessage, retry } = useBagayatdarPlace();
+  const { place } = useBagayatdarPlace();
   const mapsPlaceUrl = place?.googleMapsURI || GOOGLE_MAPS_FALLBACK_URL;
 
   return (
@@ -433,130 +335,74 @@ export function CustomerReviewsSection() {
       <div className="page-width">
         <div className="reviews-header">
           <div>
-            <p className="eyebrow">Guest reviews · Google Maps</p>
+            <p className="eyebrow">Guest testimonials · Bagayatdar</p>
             <h2>
               Words carried home <em>from Zolambe.</em>
             </h2>
           </div>
 
           <div className="reviews-summary-box" data-testid="reviews-summary">
-            {status === "ready" && place?.rating !== null && place ? (
-              <>
-                <div className="reviews-summary-score">
-                  <strong className="reviews-big-rating">
-                    {place.rating.toFixed(1)}
-                  </strong>
-                  <div>
-                    <StarRow rating={place.rating} />
-                    <span className="reviews-count-line">
-                      {place.userRatingCount !== null
-                        ? `${place.userRatingCount} Google reviews`
-                        : "Verified Google rating"}
-                    </span>
-                  </div>
-                </div>
-                <a
-                  href={mapsPlaceUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-link reviews-maps-cta"
-                  data-testid="reviews-google-link"
-                >
-                  Read all on Google <ArrowUpRight size={15} />
-                </a>
-              </>
-            ) : (
-              <a
-                href={mapsPlaceUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-link reviews-maps-cta"
-                data-testid="reviews-google-link"
-              >
-                View reviews on Google Maps <ArrowUpRight size={15} />
-              </a>
-            )}
+            <div className="reviews-summary-score">
+              <strong className="reviews-big-rating">5.0</strong>
+              <div>
+                <StarRow rating={5} />
+                <span className="reviews-count-line">
+                  Guest Testimonials · Zolambe
+                </span>
+              </div>
+            </div>
+            <a
+              href={mapsPlaceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-link reviews-maps-cta"
+              data-testid="reviews-google-link"
+            >
+              View location on Google Maps <ArrowUpRight size={15} />
+            </a>
           </div>
         </div>
 
-        {status === "loading" && (
-          <div
-            className="reviews-grid"
-            aria-label="Loading guest reviews"
-            data-testid="reviews-loading"
-          >
-            {[0, 1, 2].map((item) => (
-              <div className="review-card review-skeleton" key={item}>
-                <div className="skeleton-line skeleton-short" />
-                <div className="skeleton-line skeleton-full" />
-                <div className="skeleton-line skeleton-full" />
-                <div className="skeleton-line skeleton-mid" />
+        <div className="reviews-grid" data-testid="reviews-grid">
+          {GUEST_TESTIMONIALS.map((item) => (
+            <article
+              className="review-card"
+              key={item.id}
+              data-testid={`review-card-${item.id}`}
+            >
+              <div className="review-card-top">
+                <div className="review-author">
+                  <TestimonialAvatar name={item.authorName} />
+                  <div>
+                    <strong className="review-author-name">
+                      {item.authorName}
+                    </strong>
+                    <span className="review-meta">{item.stayLabel}</span>
+                  </div>
+                </div>
+                <div className="review-rating-group">
+                  <StarRow rating={item.rating} />
+                  <span className="review-score-num">
+                    {item.rating.toFixed(1)}
+                  </span>
+                </div>
               </div>
-            ))}
-          </div>
-        )}
 
-        {status === "ready" && place && place.reviews.length > 0 && (
-          <div className="reviews-grid" data-testid="reviews-grid">
-            {place.reviews.map((review) => (
-              <ReviewCard
-                key={review.id}
-                review={review}
-                fallbackMapsUrl={mapsPlaceUrl}
-              />
-            ))}
-          </div>
-        )}
+              <blockquote className="review-quote">
+                <p>{item.text}</p>
+              </blockquote>
 
-        {(status === "empty" ||
-          status === "disabled" ||
-          (status === "ready" && (!place || place.reviews.length === 0))) && (
-          <div className="reviews-empty-card" data-testid="reviews-empty">
-            <div className="reviews-empty-copy">
-              <span className="reviews-empty-stars" aria-hidden="true">
-                ★★★★★
-              </span>
-              <strong>Verified Guest Stories on Google Maps</strong>
-              <p>
-                Read verified guest experiences and photos from travelers who
-                stayed at Bagayatdar Farm Stay, Zolambe (Dodamarg).
-              </p>
-            </div>
-            <div className="reviews-error-actions">
-              <a
-                href={mapsPlaceUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="button button-dark"
-              >
-                Read Guest Reviews on Google <ArrowUpRight size={16} />
-              </a>
-            </div>
-          </div>
-        )}
-
-        {status === "error" && (
-          <div className="reviews-empty-card" data-testid="reviews-error">
-            <p>{errorMessage || "Unable to load live Google reviews."}</p>
-            <div className="reviews-error-actions">
-              <button
-                type="button"
-                onClick={retry}
-                className="button button-dark"
-              >
-                <RefreshCw size={15} /> Try again
-              </button>
-              <a
-                href={mapsPlaceUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-link"
-              >
-                Open on Google Maps <ArrowUpRight size={15} />
-              </a>
-            </div>
-          </div>
-        )}
+              <div className="review-card-footer">
+                <span className="review-google-source">
+                  Stayed at Bagayatdar
+                </span>
+                <span className="review-google-source">
+                  Zolambe · Dodamarg
+                </span>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );
