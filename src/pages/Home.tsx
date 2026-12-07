@@ -234,9 +234,9 @@ export default function Home() {
                 Scroll to wander <ArrowDownRight size={15} />
               </span>
               <span>
-                Zolambe · Sindhudurg
+                Zolambe · Dodamarg
                 <br />
-                Western Ghats · Maharashtra
+                Sindhudurg · Maharashtra
               </span>
             </div>
           </div>
@@ -363,10 +363,28 @@ export default function Home() {
               Sleep close <em>to the earth.</em>
             </h2>
             <p>
-              Our cottages are made for slow mornings, afternoon naps and
-              evenings that stretch a little longer. Natural materials keep the
-              rooms cool, quiet and connected to the forest outside.
+              Our 3 heritage rooms and cottages comfortably host up to 25 guests
+              for slow mornings, afternoon naps and quiet evenings connected to
+              the forest outside.
             </p>
+            <div className="stay-facts-grid" data-testid="stay-facts">
+              <div>
+                <span>Stay Capacity</span>
+                <strong>3 Rooms · Up to 25 Guests</strong>
+              </div>
+              <div>
+                <span>Check-in</span>
+                <strong>After 12:00 PM</strong>
+              </div>
+              <div>
+                <span>Check-out</span>
+                <strong>10:00 AM</strong>
+              </div>
+              <div>
+                <span>Quiet Hours</span>
+                <strong>After 10:00 PM</strong>
+              </div>
+            </div>
             <div className="stay-details">
               <span>
                 <Wind size={18} /> Natural airflow
@@ -670,8 +688,8 @@ export default function Home() {
                 <em>Leave a little lighter.</em>
               </h2>
               <p>
-                Find us in Zolambe, Sindhudurg — where the Western Ghats meet
-                the coast and the evenings arrive with the sound of crickets.
+                Find us in Zolambe, Dodamarg (Sindhudurg) — where the Western
+                Ghats meet the coast and peaceful quiet hours begin after 10 PM.
               </p>
               <div className="visit-actions">
                 <a
@@ -707,9 +725,9 @@ export default function Home() {
               <p>
                 Near Shree Dattmandir
                 <br />
-                Sawantwadi, Sindhudurg
+                Dodamarg, Sindhudurg
                 <br />
-                Maharashtra
+                Maharashtra 416511
               </p>
               <a
                 href={whatsappUrl}
@@ -786,7 +804,7 @@ export default function Home() {
             >
               <Instagram size={14} /> Instagram: @bagayatdarfarmstay
             </a>
-            <p>Zolambe, Sindhudurg, Maharashtra</p>
+            <p>Zolambe, Dodamarg, Sindhudurg, Maharashtra</p>
           </div>
         </div>
         <div className="page-width footer-bottom">

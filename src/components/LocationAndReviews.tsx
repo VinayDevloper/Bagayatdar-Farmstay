@@ -30,6 +30,9 @@ const PLACE_SEARCH_QUERY =
 const GOOGLE_MAPS_FALLBACK_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
   PLACE_SEARCH_QUERY
 )}`;
+const GOOGLE_MAPS_EMBED_URL = `https://maps.google.com/maps?q=${encodeURIComponent(
+  PLACE_SEARCH_QUERY
+)}&t=&z=15&ie=UTF8&iwloc=A&output=embed`;
 
 export interface PlaceReviewItem {
   id: string;
@@ -114,6 +117,31 @@ function PlacesDataLoader({ children }: { children: ReactNode }) {
       isMountedRef.current = false;
     };
   }, []);
+
+  useEffect(() => {
+    const onQuotaOrAuthFailure = () => {
+      if (!isMountedRef.current) return;
+      inFlightRef.current = false;
+      setErrorMessage("Live Google Maps service unavailable right now.");
+      setStatus("error");
+    };
+    window.addEventListener("gmp-quota-exceeded", onQuotaOrAuthFailure);
+    return () => {
+      window.removeEventListener("gmp-quota-exceeded", onQuotaOrAuthFailure);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (isPlacesReady) return;
+    const timer = window.setTimeout(() => {
+      if (!isMountedRef.current || isPlacesReady) return;
+      setErrorMessage("Google Maps library timed out while loading.");
+      setStatus("error");
+    }, 8000);
+    return () => {
+      window.clearTimeout(timer);
+    };
+  }, [isPlacesReady, retryCount]);
 
   const retry = useCallback(() => {
     lastFetchedKeyRef.current = null;
@@ -484,18 +512,26 @@ export function CustomerReviewsSection() {
           status === "disabled" ||
           (status === "ready" && (!place || place.reviews.length === 0))) && (
           <div className="reviews-empty-card" data-testid="reviews-empty">
-            <p>
-              Guest reviews are hosted on our Google Business Profile for{" "}
-              <strong>Bagayatdar Farm Stay, Zolambe</strong>.
-            </p>
-            <a
-              href={mapsPlaceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="button button-dark"
-            >
-              Read Guest Reviews on Google <ArrowUpRight size={16} />
-            </a>
+            <div className="reviews-empty-copy">
+              <span className="reviews-empty-stars" aria-hidden="true">
+                ★★★★★
+              </span>
+              <strong>Verified Guest Stories on Google Maps</strong>
+              <p>
+                Read verified guest experiences and photos from travelers who
+                stayed at Bagayatdar Farm Stay, Zolambe (Dodamarg).
+              </p>
+            </div>
+            <div className="reviews-error-actions">
+              <a
+                href={mapsPlaceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="button button-dark"
+              >
+                Read Guest Reviews on Google <ArrowUpRight size={16} />
+              </a>
+            </div>
           </div>
         )}
 
@@ -621,7 +657,7 @@ function InteractiveMapCanvas({
 }
 
 export function GoogleMapPanel() {
-  const { status, place, hasMapsApiKey, retry } = useBagayatdarPlace();
+  const { status, place, hasMapsApiKey } = useBagayatdarPlace();
 
   const mapsOpenUrl = place?.googleMapsURI || GOOGLE_MAPS_FALLBACK_URL;
   const directionsUrl = place?.location
@@ -630,17 +666,31 @@ export function GoogleMapPanel() {
         PLACE_SEARCH_QUERY
       )}`;
 
+  const displayAddress =
+    place?.formattedAddress ||
+    "Zolambe, Fanaswadi, Near Shree Dattmandir, Dodamarg, Sindhudurg, Maharashtra 416511";
+
   return (
     <div className="visit-map-panel" data-testid="visit-map-panel">
       <div className="visit-map-topbar">
-        <div className="visit-map-heading">
-          <MapPin size={16} />
-          <span>
-            {place?.formattedAddress ||
-              "Zolambe, Fanaswadi, Sawantwadi, Sindhudurg, Maharashtra 416511"}
+        <div className="visit-map-heading-stack">
+          <span className="visit-map-eyebrow">
+            Location &amp; Route · Zolambe, Dodamarg
           </span>
+          <div className="visit-map-heading">
+            <MapPin size={16} />
+            <span>{displayAddress}</span>
+          </div>
         </div>
         <div className="visit-map-actions">
+          <a
+            href={mapsOpenUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="map-secondary-link"
+          >
+            Open in Maps <ArrowUpRight size={14} />
+          </a>
           <a
             href={directionsUrl}
             target="_blank"
@@ -661,40 +711,30 @@ export function GoogleMapPanel() {
             <span>Loading interactive Konkan map…</span>
           </div>
         ) : (
-          <div className="map-fallback-state">
-            <MapPin size={26} />
-            <strong>Bagayatdar Farm Stay · Zolambe</strong>
-            <p>
-              Near Shree Dattmandir, Fanaswadi, Zolambe, Sawantwadi, Sindhudurg,
-              Maharashtra
-            </p>
-            <div className="map-fallback-links">
-              <a
-                href={mapsOpenUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="button button-terracotta"
-              >
-                Open in Google Maps <ArrowUpRight size={16} />
-              </a>
-              {status === "error" && (
-                <button
-                  type="button"
-                  onClick={retry}
-                  className="button button-dark"
-                >
-                  <RefreshCw size={15} /> Retry Map
-                </button>
-              )}
-            </div>
-          </div>
+          <iframe
+            src={GOOGLE_MAPS_EMBED_URL}
+            title="Bagayatdar Farm Stay — Zolambe, Dodamarg, Sindhudurg Map"
+            className="google-map-embed-iframe"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
         )}
       </div>
 
-      <div className="visit-transit-strip">
-        <span>Nearest Rail: Sawantwadi Road &amp; Thivim</span>
-        <span aria-hidden="true">·</span>
-        <span>Nearest Airport: Manohar International (Mopa / GOX)</span>
+      <div className="visit-map-footer-grid">
+        <div className="visit-map-meta-cell">
+          <span>Nearest Rail</span>
+          <strong>Sawantwadi Road &amp; Thivim</strong>
+        </div>
+        <div className="visit-map-meta-cell">
+          <span>Nearest Airport</span>
+          <strong>Manohar Intl. (Mopa / GOX)</strong>
+        </div>
+        <div className="visit-map-meta-cell">
+          <span>Arrival &amp; Quiet Hours</span>
+          <strong>In 12 PM · Out 10 AM · Quiet 10 PM</strong>
+        </div>
       </div>
     </div>
   );
