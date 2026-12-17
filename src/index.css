@@ -1,47 +1,14 @@
 @import "tailwindcss";
 
-@font-face {
-  font-family: "Playfair Display Variable";
-  font-style: normal;
-  font-weight: 400 900;
-  font-display: swap;
-  src: local("Playfair Display"), local("PlayfairDisplay-Regular");
-}
-
-@font-face {
-  font-family: "Playfair Display Variable";
-  font-style: italic;
-  font-weight: 400 900;
-  font-display: swap;
-  src: local("Playfair Display Italic"), local("PlayfairDisplay-Italic");
-}
-
-@font-face {
-  font-family: "Lora Variable";
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: local("Lora"), local("Lora-Regular");
-}
-
-@font-face {
-  font-family: "Lora Variable";
-  font-style: italic;
-  font-weight: 400 700;
-  font-display: swap;
-  src: local("Lora Italic"), local("Lora-Italic");
-}
-
-@font-face {
-  font-family: "Plus Jakarta Sans Variable";
-  font-style: normal;
-  font-weight: 300 800;
-  font-display: swap;
-  src: local("Plus Jakarta Sans"), local("PlusJakartaSans-Regular");
+@theme {
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
 }
 
 :root {
   color-scheme: light;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
   --bg-canvas: #faf7f2;
   --bg-sand: #f0ebe1;
   --bg-card: #ffffff;
@@ -82,6 +49,10 @@ body {
   min-width: 320px;
   background: var(--bg-canvas);
   color: var(--text-primary);
+  font-family: var(--font-body);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 button,
@@ -104,99 +75,161 @@ button {
   margin: 0 auto;
 }
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 40;
-  background: var(--bg-header);
-  border-bottom: 1px solid var(--border-hairline);
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.28s ease, border-color 0.28s ease,
+    box-shadow 0.28s ease, backdrop-filter 0.28s ease;
+}
+.site-header.is-scrolled {
+  background: rgba(250, 247, 242, 0.94);
+  border-bottom-color: var(--border-hairline);
   backdrop-filter: blur(16px);
-  transition: background-color 0.25s ease, border-color 0.25s ease;
+  box-shadow: 0 4px 20px rgba(20, 47, 37, 0.06);
+}
+section[id] {
+  scroll-margin-top: 84px;
 }
 .header-inner {
-  width: min(1360px, calc(100% - 52px));
-  min-height: 78px;
+  width: min(1360px, calc(100% - 56px));
+  min-height: 76px;
   margin: auto;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   gap: 20px;
 }
 .brand-mark {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
   text-decoration: none;
   color: var(--text-primary);
-  letter-spacing: 0.08em;
   flex-shrink: 0;
+  justify-self: start;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
-.brand-mark strong {
+.brand-mark:hover {
+  opacity: 0.92;
+}
+.brand-logo-stack {
+  position: relative;
   display: block;
-  font: 650 17px/1 "Playfair Display Variable", Georgia, serif;
-  letter-spacing: 0.12em;
+  height: 50px;
+  aspect-ratio: 615 / 200;
 }
-.brand-mark small {
+.brand-logo-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
   display: block;
-  margin-top: 6px;
-  font: 600 8px/1 "JetBrains Mono", monospace;
-  letter-spacing: 0.16em;
-  color: var(--text-subtle);
+  transition: opacity 0.28s ease;
 }
-.brand-initial {
-  width: 28px;
-  height: 38px;
-  display: grid;
-  place-items: center;
-  color: var(--accent-terracotta);
-  font: 500 34px/0.8 "Playfair Display Variable", serif;
-  border-right: 1px solid var(--accent-terracotta);
+.brand-logo-light {
+  opacity: 1;
+  filter: drop-shadow(0 2px 10px rgba(8, 22, 17, 0.42));
+}
+.brand-logo-dark {
+  opacity: 0;
+}
+.site-header.is-scrolled .brand-logo-light {
+  opacity: 0;
+}
+.site-header.is-scrolled .brand-logo-dark {
+  opacity: 1;
+}
+.footer-logo-img {
+  display: block;
+  height: 56px;
+  width: auto;
+  object-fit: contain;
 }
 .desktop-nav {
   display: flex;
   align-items: center;
-  gap: clamp(12px, 1.5vw, 24px);
-  margin-left: auto;
+  justify-content: center;
+  gap: clamp(16px, 2vw, 28px);
 }
 .desktop-nav > a:not(.header-whatsapp),
 .header-phone {
-  color: var(--text-muted);
-  font: 600 10px/1 "JetBrains Mono", monospace;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.9);
+  font: 500 13.5px/1 var(--font-body);
+  letter-spacing: 0.005em;
   text-decoration: none;
   white-space: nowrap;
-  transition: color 0.25s ease, transform 0.25s ease;
+  transition: color 0.2s ease, opacity 0.2s ease;
 }
 .desktop-nav > a:not(.header-whatsapp):hover,
 .header-phone:hover {
+  color: #ffffff;
+  opacity: 0.78;
+}
+.site-header.is-scrolled .desktop-nav > a:not(.header-whatsapp),
+.site-header.is-scrolled .header-phone {
+  color: var(--text-primary);
+}
+.site-header.is-scrolled .desktop-nav > a:not(.header-whatsapp):hover,
+.site-header.is-scrolled .header-phone:hover {
   color: var(--accent-terracotta);
-  transform: translateY(-2px);
+  opacity: 1;
 }
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: flex-end;
+  gap: 22px;
   flex-shrink: 0;
+  justify-self: end;
 }
 .header-phone {
-  display: none;
+  display: inline-flex;
   align-items: center;
   gap: 6px;
+  font-variant-numeric: tabular-nums;
 }
 .header-whatsapp {
   display: none;
+}
+.header-book-button {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+  border-radius: 6px;
+  background: var(--accent-forest);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font: 500 13.5px/1 var(--font-body);
+  letter-spacing: 0.005em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.header-book-button:hover {
+  background: var(--accent-forest-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(17, 45, 34, 0.24);
+}
+.site-header.is-scrolled .header-book-button {
+  border-color: transparent;
 }
 .button {
   min-height: 50px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 13px;
-  padding: 0 22px;
+  gap: 11px;
+  padding: 0 24px;
   border: 1px solid transparent;
-  font: 650 10px/1 "JetBrains Mono", monospace;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font: 500 13.5px/1 var(--font-body);
+  letter-spacing: 0.01em;
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
@@ -226,15 +259,23 @@ button {
 }
 .menu-button {
   display: none;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--border-strong);
+  width: 42px;
+  height: 42px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  background: rgba(20, 47, 37, 0.22);
+  color: #ffffff;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease,
+    color 0.2s ease;
+}
+.site-header.is-scrolled .menu-button {
+  border-color: var(--border-strong);
   background: transparent;
   color: var(--text-primary);
-  cursor: pointer;
 }
 .hero-section {
-  min-height: min(730px, calc(100vh - 78px));
+  min-height: min(780px, 100vh);
   position: relative;
   display: flex;
   align-items: center;
@@ -247,9 +288,15 @@ button {
   inset: 0;
   z-index: -1;
   background: linear-gradient(
+      180deg,
+      rgba(8, 22, 17, 0.7) 0%,
+      rgba(8, 22, 17, 0.24) 24%,
+      rgba(8, 22, 17, 0) 46%
+    ),
+    linear-gradient(
       90deg,
-      rgba(10, 29, 24, 0.88) 0%,
-      rgba(14, 43, 37, 0.56) 45%,
+      rgba(10, 29, 24, 0.86) 0%,
+      rgba(14, 43, 37, 0.54) 45%,
       rgba(14, 43, 37, 0.16) 100%
     ),
     url("https://images.unsplash.com/photo-1749026314459-3fb459710f01?q=85&w=1800&auto=format&fit=crop")
@@ -257,17 +304,17 @@ button {
   animation: hero-in 1.4s ease both;
 }
 .hero-content {
-  padding: 115px 0 42px;
-  min-height: min(730px, calc(100vh - 78px));
+  padding: 152px 0 46px;
+  min-height: min(780px, 100vh);
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
 .eyebrow {
-  margin: 0 0 21px;
+  margin: 0 0 18px;
   color: var(--accent-terracotta);
-  font: 650 10px/1.2 "JetBrains Mono", monospace;
-  letter-spacing: 0.18em;
+  font: 600 11.5px/1.2 var(--font-body);
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 .eyebrow-light {
@@ -282,21 +329,23 @@ p {
 h1,
 h2,
 h3 {
-  font-family: "Playfair Display Variable", Georgia, serif;
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-wrap: balance;
 }
 h1 {
-  max-width: 700px;
+  max-width: 780px;
   margin-bottom: 24px;
-  font-size: clamp(48px, 8vw, 104px);
-  line-height: 0.92;
-  letter-spacing: -0.055em;
+  font-size: clamp(40px, 5.6vw, 74px);
+  line-height: 1.06;
+  letter-spacing: -0.022em;
 }
 h1 em,
 h2 em,
 h3 em {
   color: var(--accent-terracotta);
-  font-family: "Lora Variable", Georgia, serif;
+  font-family: var(--font-display);
+  font-style: italic;
   font-weight: 400;
 }
 .hero-section h1 em {
@@ -304,11 +353,13 @@ h3 em {
   display: block;
 }
 .hero-copy {
-  max-width: 455px;
+  max-width: 470px;
   margin-bottom: 36px;
-  color: rgba(255, 255, 255, 0.86);
+  color: rgba(255, 255, 255, 0.88);
+  font-family: var(--font-body);
   font-size: 17px;
-  line-height: 1.75;
+  font-weight: 400;
+  line-height: 1.65;
 }
 .hero-actions {
   display: flex;
@@ -321,9 +372,9 @@ h3 em {
   align-items: end;
   margin-top: auto;
   padding-top: 80px;
-  color: rgba(255, 255, 255, 0.74);
-  font: 600 9px/1.7 "JetBrains Mono", monospace;
-  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.76);
+  font: 500 11px/1.6 var(--font-body);
+  letter-spacing: 0.09em;
   text-transform: uppercase;
 }
 .hero-bottom-line span:first-child {
@@ -365,7 +416,7 @@ h3 em {
   padding: 17px 20px;
   color: #ffffff;
   background: #1b4332;
-  font: 16px/1.2 "Lora Variable", serif;
+  font: 400 17px/1.25 var(--font-display);
   transform: rotate(-3deg);
   box-shadow: 0 11px 26px rgba(0, 0, 0, 0.25);
 }
@@ -376,19 +427,21 @@ h3 em {
 .story-copy h2,
 .stay-copy h2,
 h2 {
-  margin-bottom: 28px;
+  margin-bottom: 26px;
   color: var(--text-primary);
-  font-size: clamp(34px, 4.3vw, 58px);
-  line-height: 1.05;
-  letter-spacing: -0.045em;
+  font-size: clamp(34px, 4.2vw, 56px);
+  line-height: 1.08;
+  letter-spacing: -0.022em;
 }
 .story-copy > p:not(.eyebrow),
 .stay-copy > p:not(.eyebrow),
 .visit-copy > p:not(.eyebrow) {
-  max-width: 505px;
+  max-width: 515px;
   color: var(--text-muted);
-  font-size: 15px;
-  line-height: 1.9;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.68;
 }
 .story-copy > p + p {
   margin-top: 17px;
@@ -396,19 +449,18 @@ h2 {
 .text-link {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 20px;
-  padding-bottom: 7px;
+  gap: 9px;
+  margin-top: 22px;
+  padding-bottom: 6px;
   color: var(--text-primary);
   border-bottom: 1px solid var(--accent-terracotta);
-  font: 650 10px/1 "JetBrains Mono", monospace;
-  letter-spacing: 0.1em;
+  font: 500 13.5px/1 var(--font-body);
+  letter-spacing: 0.01em;
   text-decoration: none;
-  text-transform: uppercase;
   transition: gap 0.25s ease, color 0.25s ease;
 }
 .text-link:hover {
-  gap: 16px;
+  gap: 15px;
   color: var(--accent-terracotta);
 }
 .visit-share-link {
@@ -432,10 +484,10 @@ h2 {
   margin-bottom: 0;
 }
 .section-intro > p {
-  max-width: 260px;
-  margin-bottom: 7px;
+  max-width: 280px;
+  margin-bottom: 6px;
   color: var(--text-muted);
-  font: italic 17px/1.55 "Lora Variable", serif;
+  font: 400 15.5px/1.6 var(--font-body);
 }
 .way-grid {
   display: grid;
@@ -470,31 +522,32 @@ h2 {
 }
 .card-number {
   color: var(--accent-terracotta);
-  font: 11px "JetBrains Mono", monospace;
-  letter-spacing: 0.1em;
+  font: 500 12px/1 var(--font-body);
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
 }
 .way-card h3 {
-  margin: 18px 0 11px;
+  margin: 16px 0 11px;
   color: var(--text-primary);
-  font-size: 23px;
-  line-height: 1.1;
+  font-size: 24px;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
 }
 .way-card p {
   min-height: 72px;
   margin-bottom: 18px;
   color: var(--text-muted);
-  font-size: 12px;
-  line-height: 1.65;
+  font-size: 14px;
+  line-height: 1.62;
 }
 .way-card a {
   display: inline-flex;
   align-items: center;
   gap: 5px;
   color: var(--text-primary);
-  font: 650 9px "JetBrains Mono", monospace;
-  letter-spacing: 0.08em;
+  font: 500 12.5px/1 var(--font-body);
+  letter-spacing: 0.01em;
   text-decoration: none;
-  text-transform: uppercase;
 }
 .reverse-grid {
   grid-template-columns: minmax(0, 0.97fr) minmax(0, 1.03fr);
@@ -517,7 +570,7 @@ h2 {
   border-radius: 50%;
   background: #1b4332;
   text-align: center;
-  font: 15px/1.1 "Lora Variable", serif;
+  font: italic 400 16px/1.15 var(--font-display);
   transform: rotate(9deg);
 }
 .stay-facts-grid {
@@ -542,15 +595,15 @@ h2 {
 .stay-facts-grid span {
   display: block;
   color: var(--text-subtle);
-  font: 600 9px/1.2 "JetBrains Mono", monospace;
-  letter-spacing: 0.1em;
+  font: 500 11px/1.2 var(--font-body);
+  letter-spacing: 0.09em;
   text-transform: uppercase;
 }
 .stay-facts-grid strong {
   display: block;
   margin-top: 6px;
   color: var(--text-primary);
-  font: 600 14px/1.35 "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  font: 500 15px/1.35 var(--font-body);
   font-variant-numeric: tabular-nums;
 }
 .stay-details {
@@ -559,9 +612,8 @@ h2 {
   gap: 17px 24px;
   margin: 22px 0 4px;
   color: var(--text-muted);
-  font: 10px "JetBrains Mono", monospace;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
+  font: 500 12.5px/1.2 var(--font-body);
+  letter-spacing: 0.01em;
 }
 .stay-details span {
   display: inline-flex;
@@ -593,23 +645,25 @@ h2 {
 }
 .season-card > span {
   color: var(--text-subtle);
-  font: 10px "JetBrains Mono", monospace;
+  font: 500 11.5px/1 var(--font-body);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 .season-card h3 {
-  margin: 31px 0 13px;
+  margin: 28px 0 13px;
   color: var(--text-primary);
-  font-size: 29px;
+  font-size: 30px;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
 }
 .season-card h3 em {
-  font-size: 25px;
+  font-size: 28px;
 }
 .season-card p {
-  max-width: 250px;
+  max-width: 270px;
   color: var(--text-muted);
-  font-size: 13px;
-  line-height: 1.7;
+  font-size: 14.5px;
+  line-height: 1.65;
 }
 .gallery-section {
   padding: 120px 0 135px;
@@ -659,14 +713,15 @@ h2 {
 }
 .gallery-instagram-info strong {
   display: block;
-  font-size: 14px;
+  font-size: 15px;
+  font-weight: 600;
   color: var(--text-primary);
-  font-family: "JetBrains Mono", monospace;
-  letter-spacing: 0.02em;
+  font-family: var(--font-body);
+  letter-spacing: -0.01em;
 }
 .gallery-instagram-info small {
   display: block;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--text-subtle);
   margin-top: 2px;
 }
@@ -678,8 +733,8 @@ h2 {
   background: linear-gradient(45deg, #f09433 0%, #dc2743 50%, #bc1888 100%);
   color: #ffffff;
   border-radius: 9999px;
-  font: 600 12px/1 "JetBrains Mono", monospace;
-  letter-spacing: 0.04em;
+  font: 500 13px/1 var(--font-body);
+  letter-spacing: 0.01em;
   text-decoration: none;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   box-shadow: 0 4px 14px rgba(220, 39, 67, 0.28);
@@ -701,7 +756,7 @@ h2 {
   align-items: center;
   gap: 8px;
   color: rgba(255, 255, 255, 0.92);
-  font: 600 12px/1 "JetBrains Mono", monospace;
+  font: 500 13.5px/1 var(--font-body);
   text-decoration: none;
   transition: color 0.2s ease;
 }
@@ -760,10 +815,11 @@ h2 {
   transform: translateY(0);
 }
 .gallery-overlay strong {
-  font: 19px "Playfair Display Variable", serif;
+  font: 400 20px/1.2 var(--font-display);
 }
 .gallery-overlay small {
-  font-size: 11px;
+  font-size: 12.5px;
+  line-height: 1.4;
 }
 .videos-section {
   padding: 130px 0 140px;
@@ -797,11 +853,11 @@ h2 {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 9px 12px;
+  padding: 8px 12px;
   color: #ffffff;
   background: rgba(20, 47, 37, 0.9);
-  font: 10px "JetBrains Mono", monospace;
-  letter-spacing: 0.07em;
+  font: 500 11px/1 var(--font-body);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   pointer-events: none;
 }
@@ -812,12 +868,14 @@ h2 {
   margin-bottom: 10px;
   color: var(--text-primary);
   font-size: 25px;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
 }
 .video-copy p {
   margin-bottom: 0;
   color: var(--text-muted);
-  font-size: 13px;
-  line-height: 1.7;
+  font-size: 14.5px;
+  line-height: 1.65;
 }
 
 /* Customer Reviews (Google Places API) */
@@ -847,9 +905,9 @@ h2 {
   gap: 14px;
 }
 .reviews-big-rating {
-  font-family: "Playfair Display Variable", Georgia, serif;
-  font-size: 46px;
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 400;
   line-height: 1;
   color: var(--text-primary);
   font-variant-numeric: tabular-nums;
@@ -858,8 +916,8 @@ h2 {
   display: block;
   margin-top: 5px;
   color: var(--text-subtle);
-  font: 600 10px/1.2 "JetBrains Mono", monospace;
-  letter-spacing: 0.08em;
+  font: 500 11.5px/1.2 var(--font-body);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   font-variant-numeric: tabular-nums;
 }
@@ -925,12 +983,12 @@ h2 {
   background: var(--bg-sand);
   color: var(--text-primary);
   border: 1px solid var(--border-strong);
-  font: 600 12px/1 "JetBrains Mono", monospace;
+  font: 600 12px/1 var(--font-body);
 }
 .review-author-name {
   display: block;
   color: var(--text-primary);
-  font: 600 14px/1.25 "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  font: 600 14.5px/1.25 var(--font-body);
   text-decoration: none;
   word-break: break-word;
 }
@@ -939,11 +997,10 @@ a.review-author-name:hover {
 }
 .review-meta {
   display: block;
-  margin-top: 4px;
+  margin-top: 3px;
   color: var(--text-subtle);
-  font: 500 10px/1.2 "JetBrains Mono", monospace;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font: 500 11.5px/1.2 var(--font-body);
+  letter-spacing: 0.02em;
 }
 .review-rating-group {
   display: inline-flex;
@@ -953,15 +1010,16 @@ a.review-author-name:hover {
 }
 .review-score-num {
   color: var(--text-muted);
-  font: 600 11px/1 "JetBrains Mono", monospace;
+  font: 600 12px/1 var(--font-body);
   font-variant-numeric: tabular-nums;
 }
 .review-quote {
   margin: 0;
   color: var(--text-muted);
-  font-family: "Lora Variable", Georgia, serif;
+  font-family: var(--font-body);
   font-size: 14.5px;
-  line-height: 1.75;
+  font-weight: 400;
+  line-height: 1.68;
 }
 .review-quote p {
   margin-bottom: 0;
@@ -972,15 +1030,14 @@ a.review-author-name:hover {
   border: 0;
   background: transparent;
   color: var(--accent-terracotta);
-  font: 650 10px/1 "JetBrains Mono", monospace;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font: 500 12px/1 var(--font-body);
+  letter-spacing: 0.01em;
   cursor: pointer;
 }
 .review-rating-only {
   margin: 0;
   color: var(--text-subtle);
-  font: italic 14px/1.6 "Lora Variable", Georgia, serif;
+  font: italic 400 15px/1.6 var(--font-display);
 }
 .review-card-footer {
   display: flex;
@@ -991,8 +1048,8 @@ a.review-author-name:hover {
 }
 .review-google-source {
   color: var(--text-subtle);
-  font: 600 9px/1 "JetBrains Mono", monospace;
-  letter-spacing: 0.08em;
+  font: 500 11px/1 var(--font-body);
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 .review-source-link {
@@ -1000,9 +1057,8 @@ a.review-author-name:hover {
   align-items: center;
   gap: 4px;
   color: var(--text-primary);
-  font: 650 10px/1 "JetBrains Mono", monospace;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font: 500 12px/1 var(--font-body);
+  letter-spacing: 0.01em;
   text-decoration: none;
 }
 .review-source-link:hover {
@@ -1033,13 +1089,13 @@ a.review-author-name:hover {
   display: block;
   margin-bottom: 6px;
   color: var(--text-primary);
-  font: 500 22px/1.25 "Playfair Display Variable", Georgia, serif;
+  font: 400 23px/1.25 var(--font-display);
 }
 .reviews-empty-card p {
   margin: 0;
   color: var(--text-muted);
-  font-size: 14px;
-  line-height: 1.7;
+  font-size: 15px;
+  line-height: 1.65;
 }
 .reviews-error-actions {
   display: flex;
@@ -1117,13 +1173,15 @@ a.review-author-name:hover {
 .experience-card h3 {
   margin-bottom: 9px;
   color: #ffffff;
-  font-size: 23px;
+  font-size: 24px;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
 }
 .experience-card p {
-  max-width: 220px;
+  max-width: 240px;
   margin: 0;
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 12px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 14px;
   line-height: 1.6;
 }
 .experience-card-1 {
@@ -1135,7 +1193,7 @@ a.review-author-name:hover {
   background: var(--section-dark-card-1);
 }
 .experience-card-1 h3 {
-  font-size: 31px;
+  font-size: 32px;
 }
 
 /* Visit & Google Maps Panel */
@@ -1150,7 +1208,9 @@ a.review-author-name:hover {
   align-items: center;
 }
 .visit-copy h2 {
-  font-size: clamp(40px, 5vw, 70px);
+  font-size: clamp(38px, 4.8vw, 66px);
+  line-height: 1.06;
+  letter-spacing: -0.024em;
 }
 .visit-actions {
   display: flex;
@@ -1180,12 +1240,14 @@ a.review-author-name:hover {
 }
 .contact-card h3 {
   margin: 12px 0 14px;
-  font-size: 32px;
+  font-size: 33px;
+  line-height: 1.12;
+  letter-spacing: -0.018em;
 }
 .contact-card p:not(.eyebrow) {
-  color: rgba(255, 255, 255, 0.88);
-  font-size: 14px;
-  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 15px;
+  line-height: 1.75;
 }
 .contact-whatsapp {
   display: inline-flex;
@@ -1193,7 +1255,8 @@ a.review-author-name:hover {
   gap: 9px;
   margin-top: 25px;
   color: #ffffff;
-  font: 650 11px "JetBrains Mono", monospace;
+  font: 500 14px/1 var(--font-body);
+  font-variant-numeric: tabular-nums;
   text-decoration: none;
 }
 
@@ -1221,8 +1284,8 @@ a.review-author-name:hover {
 }
 .visit-map-eyebrow {
   color: var(--accent-terracotta);
-  font: 650 10px/1.2 "JetBrains Mono", monospace;
-  letter-spacing: 0.14em;
+  font: 600 11px/1.2 var(--font-body);
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 .visit-map-heading {
@@ -1230,7 +1293,7 @@ a.review-author-name:hover {
   align-items: flex-start;
   gap: 9px;
   color: var(--text-primary);
-  font: 500 15px/1.45 "Lora Variable", Georgia, serif;
+  font: 400 15.5px/1.45 var(--font-body);
 }
 .visit-map-heading svg {
   color: var(--accent-terracotta);
@@ -1248,12 +1311,11 @@ a.review-author-name:hover {
   align-items: center;
   gap: 7px;
   min-height: 40px;
-  padding: 0 16px;
+  padding: 0 18px;
   background: var(--accent-terracotta);
   color: #ffffff;
-  font: 650 10px/1 "JetBrains Mono", monospace;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font: 500 13px/1 var(--font-body);
+  letter-spacing: 0.01em;
   text-decoration: none;
   transition: transform 0.2s ease, opacity 0.2s ease;
 }
@@ -1284,13 +1346,12 @@ a.review-author-name:hover {
   align-items: center;
   gap: 6px;
   min-height: 40px;
-  padding: 0 14px;
+  padding: 0 16px;
   border: 1px solid var(--border-strong);
   background: var(--bg-card);
   color: var(--text-primary);
-  font: 650 10px/1 "JetBrains Mono", monospace;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font: 500 13px/1 var(--font-body);
+  letter-spacing: 0.01em;
   text-decoration: none;
   transition: border-color 0.2s ease, color 0.2s ease;
 }
@@ -1306,13 +1367,12 @@ a.review-author-name:hover {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 9px 13px;
+  padding: 9px 14px;
   border: 1px solid var(--border-strong);
   background: var(--bg-card);
   color: var(--text-primary);
-  font: 650 10px/1 "JetBrains Mono", monospace;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font: 500 12.5px/1 var(--font-body);
+  letter-spacing: 0.01em;
   cursor: pointer;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
 }
@@ -1322,33 +1382,33 @@ a.review-author-name:hover {
 }
 .map-infowindow {
   color: #1b4332;
-  font-family: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  font-family: var(--font-body);
   font-size: 13px;
   line-height: 1.5;
   padding: 2px 4px;
 }
 .map-infowindow strong {
   display: block;
-  font-family: "Playfair Display Variable", Georgia, serif;
-  font-size: 16px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 16.5px;
   margin-bottom: 4px;
 }
 .map-infowindow p {
   margin: 0 0 6px;
   color: #52655b;
-  font-size: 12px;
+  font-size: 12.5px;
 }
 .map-infowindow-rating {
   display: block;
   margin-bottom: 6px;
-  font: 600 11px/1 "JetBrains Mono", monospace;
+  font: 600 12px/1 var(--font-body);
+  font-variant-numeric: tabular-nums;
   color: #c05621;
 }
 .map-infowindow a {
   color: #1b4332;
-  font: 650 10px/1 "JetBrains Mono", monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font: 500 12px/1 var(--font-body);
 }
 .map-fallback-state {
   width: 100%;
@@ -1366,14 +1426,15 @@ a.review-author-name:hover {
   color: var(--accent-terracotta);
 }
 .map-fallback-state strong {
-  font-family: "Playfair Display Variable", Georgia, serif;
+  font-family: var(--font-display);
+  font-weight: 400;
   font-size: 24px;
   color: var(--text-primary);
 }
 .map-fallback-state p {
   max-width: 440px;
   margin: 0;
-  font-size: 14px;
+  font-size: 14.5px;
   line-height: 1.65;
 }
 .map-fallback-links {
@@ -1398,16 +1459,35 @@ a.review-author-name:hover {
 .visit-map-meta-cell span {
   display: block;
   color: var(--text-subtle);
-  font: 600 9px/1.2 "JetBrains Mono", monospace;
-  letter-spacing: 0.1em;
+  font: 500 11px/1.2 var(--font-body);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 .visit-map-meta-cell strong {
   display: block;
   margin-top: 5px;
   color: var(--text-primary);
-  font: 600 13px/1.4 "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  font: 500 14px/1.4 var(--font-body);
   font-variant-numeric: tabular-nums;
+}
+.visit-map-help-strip {
+  padding: 14px 24px;
+  border-top: 1px solid var(--border-hairline);
+  background: var(--bg-card);
+}
+.visit-map-help-strip p {
+  margin: 0;
+  color: var(--text-muted);
+  font: 400 14px/1.5 var(--font-body);
+}
+.visit-map-help-strip a {
+  color: var(--accent-terracotta);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.visit-map-help-strip a:hover {
+  color: var(--text-primary);
 }
 
 .site-footer {
@@ -1429,8 +1509,8 @@ a.review-author-name:hover {
 }
 .footer-note {
   margin: 22px 0 0;
-  color: rgba(255, 255, 255, 0.56);
-  font: italic 16px "Lora Variable", serif;
+  color: rgba(255, 255, 255, 0.64);
+  font: italic 400 17px/1.4 var(--font-display);
 }
 .footer-links,
 .footer-contact {
@@ -1445,8 +1525,8 @@ a.review-author-name:hover {
 }
 .footer-links a,
 .footer-contact a {
-  color: rgba(255, 255, 255, 0.76);
-  font-size: 12px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 13.5px;
   text-decoration: none;
   transition: color 0.2s ease, transform 0.2s ease;
 }
@@ -1462,8 +1542,8 @@ a.review-author-name:hover {
 }
 .footer-contact p {
   margin: 0;
-  color: rgba(255, 255, 255, 0.52);
-  font-size: 12px;
+  color: rgba(255, 255, 255, 0.56);
+  font-size: 13.5px;
 }
 .footer-bottom {
   display: flex;
@@ -1471,9 +1551,9 @@ a.review-author-name:hover {
   gap: 20px;
   padding-top: 23px;
   border-top: 1px solid rgba(255, 255, 255, 0.14);
-  color: rgba(255, 255, 255, 0.48);
-  font: 10px "JetBrains Mono", monospace;
-  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.54);
+  font: 400 12px/1.4 var(--font-body);
+  letter-spacing: 0.02em;
 }
 .footer-bottom span:last-child {
   display: inline-flex;
@@ -1482,72 +1562,6 @@ a.review-author-name:hover {
 }
 .footer-bottom svg {
   color: var(--accent-terracotta);
-}
-.whatsapp-sticky {
-  position: fixed;
-  right: 24px;
-  bottom: 24px;
-  z-index: 50;
-  display: inline-flex;
-  align-items: center;
-  gap: 13px;
-  min-height: 58px;
-  padding: 6px 18px 6px 6px;
-  color: #ffffff;
-  border: 1.5px solid rgba(255, 255, 255, 0.45);
-  border-radius: 9999px;
-  background: var(--accent-whatsapp);
-  box-shadow: 0 12px 30px rgba(15, 118, 110, 0.38),
-    0 4px 12px rgba(0, 0, 0, 0.16);
-  text-decoration: none;
-  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.22s ease, background-color 0.2s ease;
-  animation: float-in 0.7s 0.6s both;
-  backdrop-filter: blur(8px);
-}
-.whatsapp-sticky:hover {
-  background: var(--accent-whatsapp-hover);
-  transform: translateY(-4px) scale(1.02);
-  box-shadow: 0 18px 38px rgba(15, 118, 110, 0.48),
-    0 6px 16px rgba(0, 0, 0, 0.2);
-}
-.whatsapp-icon {
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  color: #0f766e;
-  background: #ffffff;
-  flex-shrink: 0;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-}
-.whatsapp-sticky strong,
-.whatsapp-sticky small {
-  display: block;
-}
-.whatsapp-sticky strong {
-  font: 700 11px/1.2 "JetBrains Mono", monospace;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #ffffff;
-}
-.whatsapp-sticky small {
-  margin-top: 3px;
-  font-family: "Plus Jakarta Sans Variable", system-ui, sans-serif;
-  font-size: 15px;
-  font-weight: 500;
-  color: #ffffff;
-  letter-spacing: 0.02em;
-}
-.whatsapp-sticky > svg {
-  margin-left: 2px;
-  color: #ffffff;
-  stroke-width: 2.5;
-  transition: transform 0.2s ease;
-}
-.whatsapp-sticky:hover > svg {
-  transform: translate(2px, -2px);
 }
 
 .lightbox {
@@ -1574,11 +1588,11 @@ a.review-author-name:hover {
 .lightbox-content p {
   margin: 17px 0 0;
   color: #ffffff;
-  font: 19px "Playfair Display Variable", serif;
+  font: 400 20px/1.3 var(--font-display);
 }
 .lightbox-content p span {
-  color: rgba(255, 255, 255, 0.65);
-  font: 13px "Plus Jakarta Sans Variable", sans-serif;
+  color: rgba(255, 255, 255, 0.7);
+  font: 400 14px var(--font-body);
 }
 .lightbox-close {
   position: absolute;
@@ -1607,16 +1621,6 @@ a.review-author-name:hover {
     transform: scale(1);
   }
 }
-@keyframes float-in {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
 @keyframes fade-in {
   from {
     opacity: 0;
@@ -1626,31 +1630,35 @@ a.review-author-name:hover {
   }
 }
 
-@media (max-width: 1120px) {
+@media (max-width: 1140px) {
+  .header-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+  }
   .desktop-nav {
-    gap: 14px;
+    gap: 16px;
   }
   .desktop-nav > a:not(.header-whatsapp) {
-    font-size: 9px;
+    font-size: 13px;
+  }
+  .header-actions {
+    gap: 14px;
   }
   .header-book-button {
-    padding: 0 14px;
+    padding: 0 16px;
   }
 }
 
 @media (max-width: 980px) {
   .desktop-nav {
-    gap: 11px;
+    gap: 13px;
   }
   .desktop-nav > a:not(.header-whatsapp) {
-    font-size: 9px;
-    letter-spacing: 0.04em;
-  }
-  .header-book-button {
-    display: none;
+    font-size: 12.5px;
   }
   .header-phone {
-    display: inline-flex;
+    display: none;
   }
   .way-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -1673,7 +1681,7 @@ a.review-author-name:hover {
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 820px) {
   .page-width {
     width: min(100% - 34px, 580px);
   }
@@ -1682,19 +1690,22 @@ a.review-author-name:hover {
     min-height: 68px;
     gap: 12px;
   }
-  .brand-mark strong {
-    font-size: 15px;
+  .brand-logo-stack {
+    height: 40px;
   }
-  .brand-mark small {
-    font-size: 7px;
-  }
-  .brand-initial {
-    width: 24px;
-    height: 33px;
-    font-size: 29px;
+  .footer-logo-img {
+    height: 46px;
   }
   .header-phone {
     display: none;
+  }
+  .header-book-button {
+    min-height: 38px;
+    padding: 0 14px;
+    font-size: 12.5px;
+  }
+  .header-actions {
+    gap: 10px;
   }
   .menu-button {
     display: grid;
@@ -1720,7 +1731,8 @@ a.review-author-name:hover {
   }
   .desktop-nav > a:not(.header-whatsapp) {
     padding: 15px 4px;
-    font-size: 11px;
+    font-size: 14px;
+    color: var(--text-primary);
     border-bottom: 1px solid var(--border-divider);
   }
   .desktop-nav .header-whatsapp {
@@ -1729,23 +1741,24 @@ a.review-author-name:hover {
     gap: 9px;
     padding: 16px 4px 4px;
     color: var(--accent-whatsapp);
-    font: 650 11px "JetBrains Mono", monospace;
+    font: 500 13.5px/1 var(--font-body);
+    font-variant-numeric: tabular-nums;
     text-decoration: none;
   }
   .hero-section,
   .hero-content {
-    min-height: 640px;
+    min-height: 660px;
   }
   .hero-content {
-    padding-top: 96px;
+    padding-top: 124px;
     padding-bottom: 29px;
   }
   .hero-copy {
-    font-size: 15px;
+    font-size: 15.5px;
   }
   .hero-bottom-line {
     padding-top: 60px;
-    font-size: 8px;
+    font-size: 10px;
   }
   .hero-bottom-line span:last-child {
     display: none;
@@ -1842,10 +1855,10 @@ a.review-author-name:hover {
     padding: 35px 12px 12px;
   }
   .gallery-overlay strong {
-    font-size: 15px;
+    font-size: 16px;
   }
   .gallery-overlay small {
-    font-size: 9px;
+    font-size: 11px;
   }
   .experience-grid {
     grid-template-columns: 1fr;
@@ -1916,23 +1929,6 @@ a.review-author-name:hover {
   .footer-bottom span {
     display: flex;
   }
-  .whatsapp-sticky {
-    right: 14px;
-    bottom: 14px;
-    min-height: 52px;
-    padding: 5px 15px 5px 5px;
-    gap: 10px;
-  }
-  .whatsapp-icon {
-    width: 40px;
-    height: 40px;
-  }
-  .whatsapp-sticky strong {
-    font-size: 10px;
-  }
-  .whatsapp-sticky small {
-    font-size: 13.5px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1940,7 +1936,6 @@ a.review-author-name:hover {
     scroll-behavior: auto;
   }
   .hero-backdrop,
-  .whatsapp-sticky,
   .lightbox,
   .skeleton-line {
     animation: none;

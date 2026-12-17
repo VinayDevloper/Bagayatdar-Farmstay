@@ -45,35 +45,35 @@ const GUEST_TESTIMONIALS: readonly GuestTestimonial[] = [
   {
     id: "dattaram-vaze",
     authorName: "Dattaram Vaze",
-    stayLabel: "Farmstay Guest",
+    stayLabel: "Stayed at Bagayatdar, Zolambe",
     rating: 5,
     text: "A Truly Beautiful Experience at Bagayatdar Farm Stay, Zolambe! Today, I had the pleasure of visiting Bagayatdar Farm Stay, Zolambe — my native place — and the experience was truly heartwarming and refreshing.",
   },
   {
     id: "yash-yp",
     authorName: "Yash Yp",
-    stayLabel: "Farmstay Guest",
+    stayLabel: "Stayed at Bagayatdar, Zolambe",
     rating: 5,
     text: "Must Go :) Bagayatdar Farmstay is a truly beautiful escape into authentic Konkan life. Run by Omkar Gawade and his brother Suraj Gawade, the place offers a rare blend of warm hospitality, heritage, nature...",
   },
   {
     id: "mauli",
     authorName: "Mauli",
-    stayLabel: "Farmstay Guest",
+    stayLabel: "Stayed at Bagayatdar, Zolambe",
     rating: 5,
     text: "Our 2 days stay at Bagayatdar Farmstay was truly refreshing and memorable. 100 years old Bagayatdar farmstay MudHouse surrounded by greenery, making it an ideal escape from the hustle of city life.",
   },
   {
     id: "preity-gurjar",
     authorName: "Preity Gurjar",
-    stayLabel: "Farmstay Guest",
+    stayLabel: "Stayed at Bagayatdar, Zolambe",
     rating: 5,
     text: "Farm house surrounded by Areca nut & coconut plantation nestled in the dense lush green hills of western ghats. Sounds only of rains, birds, reptiles & silence of forest literally rejuvenate my soul.",
   },
   {
     id: "gautam-wakharkar",
     authorName: "Gautam Wakharkar",
-    stayLabel: "Farmstay Guest",
+    stayLabel: "Stayed at Bagayatdar, Zolambe",
     rating: 5,
     text: "We had wonderful offbeat stay experience at Bagayatdar farm stay... Zolambe village is set in the Sahyadri side of Konkan... while traveller's flock to the beach towns like Malvan, Vengurla, Shiroda...",
   },
@@ -335,9 +335,9 @@ export function CustomerReviewsSection() {
       <div className="page-width">
         <div className="reviews-header">
           <div>
-            <p className="eyebrow">Guest testimonials · Bagayatdar</p>
+            <p className="eyebrow">Guest reviews</p>
             <h2>
-              Words carried home <em>from Zolambe.</em>
+              What our <em>guests say</em>
             </h2>
           </div>
 
@@ -347,7 +347,7 @@ export function CustomerReviewsSection() {
               <div>
                 <StarRow rating={5} />
                 <span className="reviews-count-line">
-                  Guest Testimonials · Zolambe
+                  5.0 on Google · Zolambe
                 </span>
               </div>
             </div>
@@ -520,9 +520,7 @@ export function GoogleMapPanel() {
     <div className="visit-map-panel" data-testid="visit-map-panel">
       <div className="visit-map-topbar">
         <div className="visit-map-heading-stack">
-          <span className="visit-map-eyebrow">
-            Location &amp; Route · Zolambe, Dodamarg
-          </span>
+          <span className="visit-map-eyebrow">Location · Zolambe, Dodamarg</span>
           <div className="visit-map-heading">
             <MapPin size={16} />
             <span>{displayAddress}</span>
@@ -578,9 +576,24 @@ export function GoogleMapPanel() {
           <strong>Manohar Intl. (Mopa / GOX)</strong>
         </div>
         <div className="visit-map-meta-cell">
-          <span>Arrival &amp; Quiet Hours</span>
-          <strong>In 12 PM · Out 10 AM · Quiet 10 PM</strong>
+          <span>Timings</span>
+          <strong>Check-in 12 PM · Check-out 10 AM · Quiet hours 10 PM</strong>
         </div>
+      </div>
+
+      <div className="visit-map-help-strip">
+        <p>
+          Lost on the way?{" "}
+          <a href="tel:9420983371">Call</a> or{" "}
+          <a
+            href="https://wa.me/919420983371"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            WhatsApp us
+          </a>{" "}
+          and we will guide you.
+        </p>
       </div>
     </div>
   );
