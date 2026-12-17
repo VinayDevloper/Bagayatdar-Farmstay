@@ -2,9 +2,7 @@ import { useEffect, useState } from "react";
 import {
   ArrowDownRight,
   ArrowUpRight,
-  ChevronRight,
   Coffee,
-  Heart,
   Instagram,
   Leaf,
   MapPin,
@@ -18,11 +16,21 @@ import {
   Waves,
   Wind,
   X,
+  Youtube,
 } from "lucide-react";
 import {
   CustomerReviewsSection,
   GoogleMapPanel,
 } from "../components/LocationAndReviews";
+import {
+  AdvanceBookingIcon,
+  FarmPackingIcon,
+  NoAlcoholSmokeIcon,
+  QuietHoursIcon,
+  SlowLivingHouseIcon,
+  VegKitchenIcon,
+} from "../components/RuleIcons";
+import { WayShowcase } from "../components/WayShowcase";
 
 // Authentic WhatsApp Custom SVG Icon
 function WhatsAppIcon({
@@ -53,56 +61,19 @@ const whatsappUrl = `https://wa.me/91${phoneNumber}?text=${encodeURIComponent(
 )}`;
 const instagramUrl = "https://www.instagram.com/bagayatdarfarmstay/?hl=en";
 
-// ONLY authentic photographs from Bagayatdar Farmstay
-const galleryImages = [
-  {
-    src: "https://customer-assets-39nsmqrw.emergentagent.net/job_74382471-2196-4f20-9d51-0ab7307284d2/artifacts/uy8rxc85_Screenshot%202026-09-27%20112057.png",
-    alt: "Bagayatdar Farmstay signboard in the warm evening light",
-    title: "Our blue signboard",
-    caption: "You'll know you have reached.",
-  },
-  {
-    src: "https://customer-assets-39nsmqrw.emergentagent.net/job_74382471-2196-4f20-9d51-0ab7307284d2/artifacts/9n356unv_Screenshot%202026-09-27%20112022.png",
-    alt: "Guests gathered in the traditional open farmstay space",
-    title: "Evenings together",
-    caption: "Chai and stories after sunset.",
-  },
-  {
-    src: "https://customer-assets-39nsmqrw.emergentagent.net/job_74382471-2196-4f20-9d51-0ab7307284d2/artifacts/j1jplk41_Screenshot%202026-09-27%20110244.png",
-    alt: "Guest beside the Bagayatdar Farmstay sign",
-    title: "A warm welcome",
-    caption: "Come in, we have been waiting.",
-  },
-  {
-    src: "https://customer-assets-39nsmqrw.emergentagent.net/job_74382471-2196-4f20-9d51-0ab7307284d2/artifacts/e67aiys4_Screenshot%202026-09-27%20110229.png",
-    alt: "Wooden loungers and chairs on the quiet farmstay verandah",
-    title: "The verandah",
-    caption: "Best seat in the house.",
-  },
-  {
-    src: "https://customer-assets-39nsmqrw.emergentagent.net/job_74382471-2196-4f20-9d51-0ab7307284d2/artifacts/fi5ahut7_Screenshot%202026-09-27%20110205.png",
-    alt: "Green Konkan landscape with a small moss-covered shrine",
-    title: "Around the farm",
-    caption: "Green hills and a small shrine nearby.",
-  },
-] as const;
-
 const navItems = [
   ["Story", "story"],
   ["Stay", "stay"],
-  ["Gallery", "gallery"],
   ["Videos", "videos"],
   ["Reviews", "reviews"],
   ["Experiences", "experiences"],
   ["Visit", "visit"],
 ] as const;
 
-type GalleryImage = (typeof galleryImages)[number];
-
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [selectedImage, setSelectedImage] = useState<GalleryImage | null>(null);
+  const [hideHeader, setHideHeader] = useState(false);
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -115,27 +86,47 @@ export default function Home() {
   useEffect(() => {
     const onScroll = () => {
       setIsScrolled(window.scrollY > 36);
+      const stage = document.getElementById("way-stack-stage");
+      if (stage) {
+        const rect = stage.getBoundingClientRect();
+        setHideHeader(rect.top <= 48 && rect.bottom > 96);
+      } else {
+        setHideHeader(false);
+      }
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   useEffect(() => {
-    if (!selectedImage) return;
+    if (!menuOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setSelectedImage(null);
+        setMenuOpen(false);
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [selectedImage]);
+  }, [menuOpen]);
 
   return (
     <div className="site-shell" data-testid="home-page">
+      {menuOpen && (
+        <div
+          className="mobile-nav-backdrop"
+          onClick={closeMenu}
+          aria-hidden="true"
+        />
+      )}
       <header
-        className={`site-header ${isScrolled || menuOpen ? "is-scrolled" : ""}`}
+        className={`site-header ${isScrolled || menuOpen ? "is-scrolled" : ""} ${
+          hideHeader && !menuOpen ? "is-hidden" : ""
+        }`}
         data-testid="site-header"
       >
         <div className="header-inner">
@@ -225,33 +216,37 @@ export default function Home() {
         <section className="hero-section" data-testid="hero-section">
           <div className="hero-backdrop" />
           <div className="hero-content page-width">
-            <p className="eyebrow eyebrow-light" data-testid="hero-eyebrow">
-              A farm stay in Konkan
-            </p>
-            <h1 data-testid="hero-heading">
-              Stay in a 100-year-old mud house <em>in Konkan.</em>
-            </h1>
-            <p className="hero-copy" data-testid="hero-description">
-              Areca trees, wood-fire food and a lot of quiet. Come for a weekend,
-              or stay longer.
-            </p>
-            <div className="hero-actions" data-testid="hero-actions">
-              <a
-                className="button button-terracotta"
-                href={whatsappUrl}
-                target="_blank"
-                rel="noreferrer"
-                data-testid="hero-book-button"
-              >
-                Book on WhatsApp <ArrowUpRight size={17} />
-              </a>
-              <a
-                className="button button-outline-light"
-                href="#stay"
-                data-testid="hero-story-button"
-              >
-                See the stay <ArrowDownRight size={17} />
-              </a>
+            <div className="hero-center-stack">
+              <p className="eyebrow eyebrow-light" data-testid="hero-eyebrow">
+                A farm stay in Konkan
+              </p>
+              <h1 data-testid="hero-heading">
+                Stay in a 100-year-old mud house <em>in Konkan.</em>
+              </h1>
+              <p className="hero-copy" data-testid="hero-description">
+                Areca trees, wood-fire food and a lot of quiet. Come for a
+                weekend, or stay longer.
+              </p>
+              <div className="hero-actions" data-testid="hero-actions">
+                <a
+                  className="hero-pill-primary"
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  data-testid="hero-book-button"
+                >
+                  <span>Book on WhatsApp</span>
+                  <ArrowUpRight size={17} />
+                </a>
+                <a
+                  className="hero-pill-secondary"
+                  href="#stay"
+                  data-testid="hero-story-button"
+                >
+                  <span>See the stay</span>
+                  <ArrowDownRight size={17} />
+                </a>
+              </div>
             </div>
 
             <div className="hero-bottom-line" data-testid="hero-location">
@@ -306,85 +301,18 @@ export default function Home() {
               in the middle of our areca and coconut farm. Come, sit on the
               verandah and rest.
             </p>
-            <a className="text-link" href="#visit" data-testid="story-read-link">
-              Know more about us <ArrowUpRight size={16} />
-            </a>
           </div>
         </section>
 
-        {/* Why Bagayatdar using ONLY authentic Farmstay photos */}
-        <section className="way-section section-sand" data-testid="way-section">
-          <div className="page-width">
-            <div className="section-intro" data-testid="way-intro">
-              <div>
-                <p className="eyebrow">Why Bagayatdar</p>
-                <h2>
-                  What you&apos;ll <em>find here</em>
-                </h2>
-              </div>
-            </div>
-            <div className="way-grid">
-              {[
-                [
-                  "01",
-                  "Old mud cottages",
-                  "Thick mud walls, wood and local materials. Simple rooms where you can sleep well.",
-                  "https://customer-assets-39nsmqrw.emergentagent.net/job_74382471-2196-4f20-9d51-0ab7307284d2/artifacts/e67aiys4_Screenshot%202026-09-27%20110229.png",
-                ],
-                [
-                  "02",
-                  "Areca and coconut farm",
-                  "Walk through the plantation. Ask us what is growing this season.",
-                  "https://customer-assets-39nsmqrw.emergentagent.net/job_74382471-2196-4f20-9d51-0ab7307284d2/artifacts/fi5ahut7_Screenshot%202026-09-27%20110205.png",
-                ],
-                [
-                  "03",
-                  "Phone-free days",
-                  "Put the phone down for a day. Talk, nap, listen to the birds.",
-                  "https://customer-assets-39nsmqrw.emergentagent.net/job_74382471-2196-4f20-9d51-0ab7307284d2/artifacts/9n356unv_Screenshot%202026-09-27%20112022.png",
-                ],
-                [
-                  "04",
-                  "Food from the chulha",
-                  "Meals cooked on a wood fire with what the farm and the coast give us. Homely and filling.",
-                  "https://customer-assets-39nsmqrw.emergentagent.net/job_74382471-2196-4f20-9d51-0ab7307284d2/artifacts/j1jplk41_Screenshot%202026-09-27%20110244.png",
-                ],
-              ].map(([number, title, copy, image]) => (
-                <article
-                  className="way-card"
-                  key={number}
-                  data-testid={`way-card-${number}`}
-                >
-                  <div className="way-image">
-                    <img
-                      src={image}
-                      alt={title}
-                      referrerPolicy="no-referrer"
-                      loading="lazy"
-                    />
-                  </div>
-                  <div className="way-card-body">
-                    <span className="card-number">{number}</span>
-                    <h3>{title}</h3>
-                    <p>{copy}</p>
-                    <a
-                      href="#experiences"
-                      data-testid={`way-card-${number}-link`}
-                    >
-                      Know more <ChevronRight size={15} />
-                    </a>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
+        {/* Full-bleed sticky scroll-stacking Why Bagayatdar showcase */}
+        <WayShowcase />
 
-        <section
-          className="stay-section page-width section-grid reverse-grid"
-          id="stay"
-          data-testid="stay-section"
-        >
+        <div className="stay-band">
+          <section
+            className="stay-section page-width section-grid reverse-grid"
+            id="stay"
+            data-testid="stay-section"
+          >
           <div className="story-copy" data-testid="stay-copy">
             <p className="eyebrow">Our rooms</p>
             <h2>
@@ -394,6 +322,20 @@ export default function Home() {
               We have 3 rooms and cottages. Together they can host up to 25
               guests, so it works for a family trip or a group of friends.
             </p>
+            <div className="stay-price-band" data-testid="stay-price-band">
+              <div className="stay-price-top">
+                <span className="stay-price-label">Booking Price</span>
+                <span className="stay-price-pill">Advance booking for weekends</span>
+              </div>
+              <div className="stay-price-value">
+                <strong>₹2,500 – ₹3,000</strong>
+                <span>per person</span>
+              </div>
+              <p className="stay-price-note">
+                Typically includes <strong>2 home-cooked meals and breakfast</strong>{" "}
+                fresh from the chulha.
+              </p>
+            </div>
             <div className="stay-facts-grid" data-testid="stay-facts">
               <div>
                 <span>Stay Capacity</span>
@@ -430,7 +372,7 @@ export default function Home() {
               rel="noreferrer"
               data-testid="stay-book-link"
             >
-              Ask for rates on WhatsApp <ArrowUpRight size={16} />
+              Book your dates on WhatsApp <ArrowUpRight size={16} />
             </a>
           </div>
           <div
@@ -447,6 +389,101 @@ export default function Home() {
               <br />
               slow
             </span>
+          </div>
+          </section>
+        </div>
+
+        <section
+          className="rules-section section-sand"
+          id="rules"
+          data-testid="rules-section"
+        >
+          <div className="page-width">
+            <div className="rules-heading-wrap">
+              <p className="eyebrow">Before you visit</p>
+              <h2>
+                Rules &amp; <em>practical notes</em>
+              </h2>
+            </div>
+
+            <div className="rules-cards-grid">
+              <article
+                className="rule-card"
+                data-testid="rule-who-should-visit"
+              >
+                <div className="rule-card-icon">
+                  <SlowLivingHouseIcon />
+                </div>
+                <h3>Slow Living, Not a Hotel</h3>
+                <p>
+                  There is no AC, TV, Wi-Fi, or room service here. Visit only if
+                  you want to unplug and experience quiet, unhurried farm life
+                  close to nature.
+                </p>
+              </article>
+
+              <article className="rule-card" data-testid="rule-veg-kitchen">
+                <div className="rule-card-icon">
+                  <VegKitchenIcon />
+                </div>
+                <h3>Strictly Vegetarian Kitchen</h3>
+                <p>
+                  Every meal is fresh, home-cooked, and 100% vegetarian from our
+                  wood-fire chulha. Non-veg food is strictly not permitted on
+                  the farm.
+                </p>
+              </article>
+
+              <article
+                className="rule-card"
+                data-testid="rule-no-alcohol-smoking"
+              >
+                <div className="rule-card-icon">
+                  <NoAlcoholSmokeIcon />
+                </div>
+                <h3>No Alcohol or Smoking</h3>
+                <p>
+                  To preserve a peaceful, family-friendly farm atmosphere,
+                  alcohol and smoking are strictly prohibited anywhere on the
+                  property.
+                </p>
+              </article>
+
+              <article className="rule-card" data-testid="rule-quiet-hours">
+                <div className="rule-card-icon">
+                  <QuietHoursIcon />
+                </div>
+                <h3>No Loud Music or DJ</h3>
+                <p>
+                  Speakers, DJs, and party music are not allowed. Quiet hours
+                  start at 10:00 PM so everyone wakes up rested to bird sounds.
+                </p>
+              </article>
+
+              <article className="rule-card" data-testid="rule-advance-booking">
+                <div className="rule-card-icon">
+                  <AdvanceBookingIcon />
+                </div>
+                <h3>Advance Weekend Booking</h3>
+                <p>
+                  With just 3 rooms and cottages, weekends fill up quickly.
+                  Please confirm your dates in advance on WhatsApp before
+                  travelling.
+                </p>
+              </article>
+
+              <article className="rule-card" data-testid="rule-pack-simple">
+                <div className="rule-card-icon">
+                  <FarmPackingIcon />
+                </div>
+                <h3>Pack Light &amp; Simple</h3>
+                <p>
+                  Carry airy cotton clothes, comfortable walking footwear for
+                  plantation and river trails, and an umbrella during monsoon
+                  months.
+                </p>
+              </article>
+            </div>
           </div>
         </section>
 
@@ -491,76 +528,6 @@ export default function Home() {
                 <p>{copy}</p>
               </article>
             ))}
-          </div>
-        </section>
-
-        {/* Authentic Gallery with Instagram banner */}
-        <section
-          className="gallery-section section-sand"
-          id="gallery"
-          data-testid="gallery-section"
-        >
-          <div className="page-width">
-            <div className="section-intro" data-testid="gallery-intro">
-              <div>
-                <p className="eyebrow">Gallery</p>
-                <h2>
-                  A few moments <em>from the farm</em>
-                </h2>
-              </div>
-              <p>Photos from us and our guests.</p>
-            </div>
-
-            {/* Instagram Banner */}
-            <div
-              className="gallery-instagram-banner"
-              data-testid="gallery-instagram-banner"
-            >
-              <div className="gallery-instagram-info">
-                <div className="instagram-avatar-ring">
-                  <Instagram size={20} />
-                </div>
-                <div>
-                  <strong>@bagayatdarfarmstay on Instagram</strong>
-                  <small>
-                    Daily chulha cooking, farm life and guest reels
-                  </small>
-                </div>
-              </div>
-              <a
-                href={instagramUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="instagram-follow-btn"
-                data-testid="gallery-instagram-follow-btn"
-              >
-                Follow on Instagram <ArrowUpRight size={15} />
-              </a>
-            </div>
-
-            <div className="gallery-grid">
-              {galleryImages.map((image, index) => (
-                <button
-                  className={`gallery-tile gallery-tile-${index + 1}`}
-                  key={image.src}
-                  type="button"
-                  onClick={() => setSelectedImage(image)}
-                  data-testid={`gallery-image-${index + 1}`}
-                  aria-label={`Open ${image.title}`}
-                >
-                  <img
-                    src={image.src}
-                    alt={image.alt}
-                    loading="eager"
-                    referrerPolicy="no-referrer"
-                  />
-                  <span className="gallery-overlay">
-                    <strong>{image.title}</strong>
-                    <small>{image.caption}</small>
-                  </span>
-                </button>
-              ))}
-            </div>
           </div>
         </section>
 
@@ -628,6 +595,82 @@ export default function Home() {
 
         {/* Guest Reviews */}
         <CustomerReviewsSection />
+
+        <section
+          className="awards-section page-width"
+          id="awards"
+          data-testid="awards-section"
+        >
+          <div className="awards-heading-wrap">
+            <p className="eyebrow">Recognition · Award-winning</p>
+            <h2>
+              Honoured for keeping <em>tourism responsible</em>
+            </h2>
+          </div>
+
+          <div className="awards-cards-grid" data-testid="awards-photos">
+            <article
+              className="award-card"
+              data-testid="award-irta-2026"
+            >
+              <div className="award-card-media award-card-media-contain">
+                <img
+                  src="/assets/aistudio/image_cf8c240b.png"
+                  alt="Indian Responsible Tourism State Awards 2026 Maharashtra Chapter — One To Watch Winner for Bagayatdar Farmstay, Zolambe, Sindhudurg"
+                  loading="lazy"
+                />
+              </div>
+              <div className="award-card-body">
+                <h3>Indian Responsible Tourism Awards 2026</h3>
+                <p>
+                  Honoured as &ldquo;One to Watch Winner&rdquo; in Sustainable
+                  Leadership: Farmstay (Maharashtra Chapter) for responsible
+                  rural tourism.
+                </p>
+              </div>
+            </article>
+
+            <article
+              className="award-card"
+              data-testid="award-maharashtra-icon"
+            >
+              <div className="award-card-media">
+                <img
+                  src="/assets/aistudio/image_4014f9e0.png"
+                  alt="Bagayatdar Farm Stay hosts receiving the Maharashtra Business Icon Award on stage"
+                  loading="lazy"
+                />
+              </div>
+              <div className="award-card-body">
+                <h3>Maharashtra Business Icon Award</h3>
+                <p>
+                  Recognised on stage for restoring our 100-year-old mud house
+                  and offering authentic, family-led hospitality in Konkan.
+                </p>
+              </div>
+            </article>
+
+            <article
+              className="award-card"
+              data-testid="award-ceremony-honour"
+            >
+              <div className="award-card-media award-card-media-center">
+                <img
+                  src="/assets/aistudio/image_2c7f8461.png"
+                  alt="Bagayatdar Farm Stay host holding the framed Maharashtra Business Icon Award certificate"
+                  loading="lazy"
+                />
+              </div>
+              <div className="award-card-body">
+                <h3>Rooted in Sindhudurg</h3>
+                <p>
+                  A proud milestone celebrating sustainable agro-tourism,
+                  wood-fire chulha meals, and slow living in Zolambe village.
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
 
         <section
           className="experiences-section section-dark"
@@ -775,102 +818,105 @@ export default function Home() {
       </main>
 
       <footer className="site-footer" data-testid="site-footer">
-        <div className="page-width footer-grid">
-          <div>
-            <a
-              className="brand-mark footer-brand"
-              href="#top"
-              data-testid="footer-brand-link"
-              aria-label="Bagayatdar Farm Stay — Back to top"
-            >
-              <img
-                src="/assets/bagayatdar-logo-light.png"
-                alt="Bagayatdar Farm Stay"
-                className="footer-logo-img"
-                width={615}
-                height={200}
-              />
-            </a>
-            <p className="footer-note">Come, stay a while.</p>
-          </div>
-          <div className="footer-links">
-            <span className="eyebrow eyebrow-light">Wander around</span>
-            {navItems.map(([label, id]) => (
-              <a href={`#${id}`} key={id} data-testid={`footer-${id}-link`}>
-                {label}
+        <div className="page-width footer-inner">
+          <div className="footer-grid">
+            <div className="footer-brand-col">
+              <a
+                className="brand-mark footer-brand"
+                href="#top"
+                data-testid="footer-brand-link"
+                aria-label="Bagayatdar Farm Stay — Back to top"
+              >
+                <img
+                  src="/assets/bagayatdar-logo-light.png"
+                  alt="Bagayatdar Farm Stay"
+                  className="footer-logo-img"
+                  width={615}
+                  height={200}
+                />
               </a>
-            ))}
+              <p className="footer-note">
+                Come, stay a while. A 100-year-old mud house among areca palms,
+                wood-fire meals, and quiet Konkan mornings in Zolambe.
+              </p>
+              <div className="footer-social-circles">
+                <a
+                  href={instagramUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="footer-social-circle"
+                  aria-label="Follow Bagayatdar Farm Stay on Instagram"
+                  data-testid="footer-instagram-link"
+                >
+                  <Instagram size={17} />
+                </a>
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="footer-social-circle"
+                  aria-label="Message Bagayatdar Farm Stay on WhatsApp"
+                >
+                  <WhatsAppIcon className="w-[17px] h-[17px]" fill="currentColor" />
+                </a>
+                <a
+                  href="https://www.youtube.com/watch?v=m_KfsUcL9t4"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="footer-social-circle"
+                  aria-label="Watch Bagayatdar Farm Stay film on YouTube"
+                >
+                  <Youtube size={17} />
+                </a>
+              </div>
+            </div>
+
+            <div className="footer-links">
+              <h3 className="footer-heading">Quick Links</h3>
+              <nav className="footer-links-list" aria-label="Footer navigation">
+                {navItems.map(([label, id]) => (
+                  <a href={`#${id}`} key={id} data-testid={`footer-${id}-link`}>
+                    {label}
+                  </a>
+                ))}
+              </nav>
+            </div>
+
+            <div className="footer-contact">
+              <h3 className="footer-heading">Reach Us</h3>
+              <div className="footer-contact-row footer-address-row">
+                <MapPin size={17} />
+                <p>
+                  Zolambe, Fanaswadi, Near Shree Dattmandir, Dodamarg,
+                  Sindhudurg, Maharashtra 416511
+                </p>
+              </div>
+              <a
+                href={`tel:${phoneNumber}`}
+                className="footer-contact-row"
+                data-testid="footer-phone-link"
+              >
+                <PhoneCall size={17} />
+                <span>+91 {phoneNumber}</span>
+              </a>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="footer-contact-row"
+                data-testid="footer-whatsapp-link"
+              >
+                <WhatsAppIcon className="w-[17px] h-[17px] shrink-0" fill="currentColor" />
+                <span>WhatsApp: {phoneNumber}</span>
+              </a>
+            </div>
           </div>
-          <div className="footer-contact">
-            <span className="eyebrow eyebrow-light">Reach out</span>
-            <a href={`tel:${phoneNumber}`} data-testid="footer-phone-link">
-              {phoneNumber}
-            </a>
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noreferrer"
-              data-testid="footer-whatsapp-link"
-            >
-              Call / WhatsApp: {phoneNumber}
-            </a>
-            <a
-              href={instagramUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="footer-instagram-link"
-              data-testid="footer-instagram-link"
-            >
-              <Instagram size={14} /> Instagram: @bagayatdarfarmstay
-            </a>
-            <p>Zolambe, Dodamarg, Sindhudurg, Maharashtra</p>
+
+          <div className="footer-bottom">
+            <span>© 2026 Bagayatdar Farm Stay · Made in Konkan</span>
           </div>
-        </div>
-        <div className="page-width footer-bottom">
-          <span>© 2026 Bagayatdar Farm Stay · Made in Konkan</span>
-          <span>
-            <Heart size={13} fill="currentColor" /> Zolambe · Sindhudurg
-          </span>
         </div>
       </footer>
-
-      {/* Lightbox for Gallery */}
-      {selectedImage && (
-        <div
-          className="lightbox"
-          role="dialog"
-          aria-modal="true"
-          aria-label={selectedImage.title}
-          data-testid="gallery-lightbox"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) {
-              setSelectedImage(null);
-            }
-          }}
-        >
-          <button
-            className="lightbox-close"
-            type="button"
-            onClick={() => setSelectedImage(null)}
-            aria-label="Close image"
-            data-testid="gallery-lightbox-close"
-          >
-            <X size={22} />
-          </button>
-          <div className="lightbox-content">
-            <img
-              src={selectedImage.src}
-              alt={selectedImage.alt}
-              referrerPolicy="no-referrer"
-              data-testid="gallery-lightbox-image"
-            />
-            <p>
-              {selectedImage.title}{" "}
-              <span>— {selectedImage.caption}</span>
-            </p>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

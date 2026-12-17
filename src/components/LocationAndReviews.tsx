@@ -307,7 +307,15 @@ function StarRow({ rating }: { rating: number }) {
   );
 }
 
-function TestimonialAvatar({ name }: { name: string }) {
+const AVATAR_TONES = [
+  "avatar-tone-1",
+  "avatar-tone-2",
+  "avatar-tone-3",
+  "avatar-tone-4",
+  "avatar-tone-5",
+] as const;
+
+function TestimonialAvatar({ name, index }: { name: string; index: number }) {
   const initials = name
     .split(/\s+/)
     .filter(Boolean)
@@ -316,11 +324,59 @@ function TestimonialAvatar({ name }: { name: string }) {
     .join("");
 
   return (
-    <span className="review-avatar-fallback" aria-hidden="true">
+    <span
+      className={`review-avatar-fallback ${AVATAR_TONES[index % AVATAR_TONES.length]}`}
+      aria-hidden="true"
+    >
       {initials || "G"}
     </span>
   );
 }
+
+function ReviewMarqueeCard({
+  item,
+  index,
+  isDuplicate = false,
+}: {
+  item: GuestTestimonial;
+  index: number;
+  isDuplicate?: boolean;
+}) {
+  return (
+    <article
+      className="review-card"
+      data-testid={isDuplicate ? undefined : `review-card-${item.id}`}
+      aria-hidden={isDuplicate || undefined}
+    >
+      <blockquote className="review-quote">
+        <p>{item.text}</p>
+      </blockquote>
+
+      <div className="review-author">
+        <TestimonialAvatar name={item.authorName} index={index} />
+        <div className="review-author-info">
+          <StarRow rating={item.rating} />
+          <strong className="review-author-name">{item.authorName}</strong>
+          <span className="review-meta">{item.stayLabel}</span>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+const LEFT_COLUMN_REVIEWS: readonly { item: GuestTestimonial; index: number }[] =
+  [0, 1, 2, 3, 4].map((index) => ({
+    item: GUEST_TESTIMONIALS[index],
+    index,
+  }));
+
+const RIGHT_COLUMN_REVIEWS: readonly {
+  item: GuestTestimonial;
+  index: number;
+}[] = [2, 3, 4, 0, 1].map((index) => ({
+  item: GUEST_TESTIMONIALS[index],
+  index,
+}));
 
 export function CustomerReviewsSection() {
   const { place } = useBagayatdarPlace();
@@ -332,14 +388,14 @@ export function CustomerReviewsSection() {
       id="reviews"
       data-testid="reviews-section"
     >
-      <div className="page-width">
-        <div className="reviews-header">
-          <div>
-            <p className="eyebrow">Guest reviews</p>
-            <h2>
-              What our <em>guests say</em>
-            </h2>
-          </div>
+      <div className="page-width reviews-split-layout">
+        <div className="reviews-left-col">
+          <p className="eyebrow">Guest reviews</p>
+          <h2>
+            What our
+            <br />
+            <em>guests say</em>
+          </h2>
 
           <div className="reviews-summary-box" data-testid="reviews-summary">
             <div className="reviews-summary-score">
@@ -363,45 +419,55 @@ export function CustomerReviewsSection() {
           </div>
         </div>
 
-        <div className="reviews-grid" data-testid="reviews-grid">
-          {GUEST_TESTIMONIALS.map((item) => (
-            <article
-              className="review-card"
-              key={item.id}
-              data-testid={`review-card-${item.id}`}
-            >
-              <div className="review-card-top">
-                <div className="review-author">
-                  <TestimonialAvatar name={item.authorName} />
-                  <div>
-                    <strong className="review-author-name">
-                      {item.authorName}
-                    </strong>
-                    <span className="review-meta">{item.stayLabel}</span>
-                  </div>
-                </div>
-                <div className="review-rating-group">
-                  <StarRow rating={item.rating} />
-                  <span className="review-score-num">
-                    {item.rating.toFixed(1)}
-                  </span>
-                </div>
+        <div className="reviews-marquee-stage" data-testid="reviews-grid">
+          <div className="reviews-marquee-col">
+            <div className="reviews-marquee-track reviews-marquee-up">
+              <div className="reviews-marquee-group">
+                {LEFT_COLUMN_REVIEWS.map(({ item, index }) => (
+                  <ReviewMarqueeCard
+                    key={`col1-a-${item.id}`}
+                    item={item}
+                    index={index}
+                  />
+                ))}
               </div>
-
-              <blockquote className="review-quote">
-                <p>{item.text}</p>
-              </blockquote>
-
-              <div className="review-card-footer">
-                <span className="review-google-source">
-                  Stayed at Bagayatdar
-                </span>
-                <span className="review-google-source">
-                  Zolambe · Dodamarg
-                </span>
+              <div className="reviews-marquee-group" aria-hidden="true">
+                {LEFT_COLUMN_REVIEWS.map(({ item, index }) => (
+                  <ReviewMarqueeCard
+                    key={`col1-b-${item.id}`}
+                    item={item}
+                    index={index}
+                    isDuplicate
+                  />
+                ))}
               </div>
-            </article>
-          ))}
+            </div>
+          </div>
+
+          <div className="reviews-marquee-col reviews-marquee-col-secondary">
+            <div className="reviews-marquee-track reviews-marquee-down">
+              <div className="reviews-marquee-group">
+                {RIGHT_COLUMN_REVIEWS.map(({ item, index }) => (
+                  <ReviewMarqueeCard
+                    key={`col2-a-${item.id}`}
+                    item={item}
+                    index={index}
+                    isDuplicate
+                  />
+                ))}
+              </div>
+              <div className="reviews-marquee-group" aria-hidden="true">
+                {RIGHT_COLUMN_REVIEWS.map(({ item, index }) => (
+                  <ReviewMarqueeCard
+                    key={`col2-b-${item.id}`}
+                    item={item}
+                    index={index}
+                    isDuplicate
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
