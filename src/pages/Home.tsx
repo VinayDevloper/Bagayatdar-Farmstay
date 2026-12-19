@@ -9,15 +9,12 @@ import {
   Menu,
   PhoneCall,
   Play,
-  Share2,
-  Star,
-  TreePine,
-  Utensils,
-  Waves,
   Wind,
   X,
   Youtube,
 } from "lucide-react";
+import { BookingEnquiryForm } from "../components/BookingEnquiryForm";
+import { ExperiencesCarousel } from "../components/ExperiencesCarousel";
 import {
   CustomerReviewsSection,
   GoogleMapPanel,
@@ -76,12 +73,6 @@ export default function Home() {
   const [hideHeader, setHideHeader] = useState(false);
 
   const closeMenu = () => setMenuOpen(false);
-
-  const shareWhatsAppUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(
-    `Check out Bagayatdar Farm Stay in Konkan - a 100-year-old mud house, areca trees and wood-fire meals! ${
-      typeof window !== "undefined" ? window.location.origin : ""
-    }`
-  )}`;
 
   useEffect(() => {
     const onScroll = () => {
@@ -268,7 +259,7 @@ export default function Home() {
           data-testid="story-section"
         >
           <div
-            className="story-image-wrap image-reveal"
+            className="story-image-wrap"
             data-testid="story-image"
           >
             <img
@@ -276,11 +267,7 @@ export default function Home() {
               alt="Green Konkan landscape with a small moss-covered shrine"
               referrerPolicy="no-referrer"
             />
-            <span className="image-note">
-              Our farm
-              <br />
-              <em>in Zolambe</em>
-            </span>
+            <span className="story-image-caption">Our farm in Zolambe</span>
           </div>
           <div className="story-copy" data-testid="story-copy">
             <p className="eyebrow">Welcome to Bagayatdar</p>
@@ -313,83 +300,84 @@ export default function Home() {
             id="stay"
             data-testid="stay-section"
           >
-          <div className="story-copy" data-testid="stay-copy">
-            <p className="eyebrow">Our rooms</p>
-            <h2>
-              Where you&apos;ll <em>sleep</em>
-            </h2>
-            <p>
-              We have 3 rooms and cottages. Together they can host up to 25
-              guests, so it works for a family trip or a group of friends.
-            </p>
-            <div className="stay-price-band" data-testid="stay-price-band">
-              <div className="stay-price-top">
-                <span className="stay-price-label">Booking Price</span>
-                <span className="stay-price-pill">Advance booking for weekends</span>
-              </div>
-              <div className="stay-price-value">
-                <strong>₹2,500 – ₹3,000</strong>
-                <span>per person</span>
-              </div>
-              <p className="stay-price-note">
-                Typically includes <strong>2 home-cooked meals and breakfast</strong>{" "}
-                fresh from the chulha.
+            <div className="stay-copy" data-testid="stay-copy">
+              <p className="eyebrow">The stay</p>
+              <h2>
+                Where you&apos;ll <em>sleep</em>
+              </h2>
+              <p>
+                Cool earthen walls, timber rafters, breezy windows, and fresh
+                handmade quilts — our 3 mud rooms and cottages stay naturally
+                comfortable in every season. Designed for both quiet family
+                getaways and close-knit groups of up to 25 guests.
               </p>
+
+              <div className="stay-price-band" data-testid="stay-price-band">
+                <div className="stay-price-top">
+                  <span className="stay-price-label">Tariff · Meals included</span>
+                  <span className="stay-price-subnote">
+                    Advance booking for weekends
+                  </span>
+                </div>
+                <div className="stay-price-value">
+                  <strong>₹2,500 – ₹3,000</strong>
+                  <span>per person</span>
+                </div>
+                <p className="stay-price-note">
+                  Includes <strong>2 home-cooked chulha meals</strong> and{" "}
+                  <strong>farm breakfast</strong>.
+                </p>
+              </div>
+
+              <div className="stay-facts-row" data-testid="stay-facts">
+                <div>
+                  <span>Capacity</span>
+                  <strong>3 Rooms · Up to 25</strong>
+                </div>
+                <div>
+                  <span>Check-in</span>
+                  <strong>After 12:00 PM</strong>
+                </div>
+                <div>
+                  <span>Check-out</span>
+                  <strong>10:00 AM</strong>
+                </div>
+              </div>
+
+              <div className="stay-details">
+                <span>
+                  <Wind size={16} /> Natural airflow
+                </span>
+                <span>
+                  <Leaf size={16} /> Mud &amp; timber
+                </span>
+                <span>
+                  <Coffee size={16} /> Chulha meals
+                </span>
+              </div>
+
+              <a
+                className="stay-book-cta"
+                href={whatsappUrl}
+                target="_blank"
+                rel="noreferrer"
+                data-testid="stay-book-link"
+              >
+                <span>Book your dates on WhatsApp</span>
+                <ArrowUpRight size={16} />
+              </a>
             </div>
-            <div className="stay-facts-grid" data-testid="stay-facts">
-              <div>
-                <span>Stay Capacity</span>
-                <strong>3 Rooms · Up to 25 Guests</strong>
-              </div>
-              <div>
-                <span>Check-in</span>
-                <strong>After 12:00 PM</strong>
-              </div>
-              <div>
-                <span>Check-out</span>
-                <strong>10:00 AM</strong>
-              </div>
-              <div>
-                <span>Quiet Hours</span>
-                <strong>After 10:00 PM, so everyone sleeps well</strong>
-              </div>
-            </div>
-            <div className="stay-details">
-              <span>
-                <Wind size={18} /> Natural airflow
-              </span>
-              <span>
-                <Leaf size={18} /> Local materials
-              </span>
-              <span>
-                <Coffee size={18} /> Farm breakfast
-              </span>
-            </div>
-            <a
-              className="text-link"
-              href={whatsappUrl}
-              target="_blank"
-              rel="noreferrer"
-              data-testid="stay-book-link"
+
+            <div
+              className="stay-image-wrap"
+              data-testid="stay-image"
             >
-              Book your dates on WhatsApp <ArrowUpRight size={16} />
-            </a>
-          </div>
-          <div
-            className="stay-image-wrap image-reveal"
-            data-testid="stay-image"
-          >
-            <img
-              src="https://customer-assets-39nsmqrw.emergentagent.net/job_74382471-2196-4f20-9d51-0ab7307284d2/artifacts/e67aiys4_Screenshot%202026-09-27%20110229.png"
-              alt="A warm, traditional mud cottage verandah surrounded by green"
-              referrerPolicy="no-referrer"
-            />
-            <span className="image-stamp">
-              Stay
-              <br />
-              slow
-            </span>
-          </div>
+              <img
+                src="/assets/showcase/stay-mud-room.jpg?v=2"
+                alt="Cosy traditional wooden-rafter and Mangalore-tile bedroom lit by warm terracotta pendant lamps at Bagayatdar Farm Stay"
+                loading="lazy"
+              />
+            </div>
           </section>
         </div>
 
@@ -487,45 +475,70 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Clean Typographic Season Section without any random images */}
         <section
           className="season-section page-width"
           data-testid="season-section"
         >
-          <div className="section-intro compact-intro">
-            <div>
-              <p className="eyebrow">When to visit</p>
-              <h2>
-                Which season <em>should you come?</em>
-              </h2>
-            </div>
+          <div className="season-header">
+            <p className="eyebrow">When to visit</p>
+            <h2>
+              <span className="season-title-italic">Which season</span>
+              <span className="season-title-upright">should you come?</span>
+            </h2>
+            <p className="season-subtitle">
+              From rain-drenched Sahyadri greenery to crisp winter farm walks
+              and slow mango summers — each season brings its own rhythm to
+              Zolambe.
+            </p>
           </div>
+
           <div className="season-grid">
             {[
-              [
-                "June to September",
-                "Monsoon",
-                "Everything turns green and the rain does not stop. Good for people who like rain, hot tea and no plans.",
-              ],
-              [
-                "October to February",
-                "Winter",
-                "Cool mornings and soft sun. The best time for walks on the farm.",
-              ],
-              [
-                "March to May",
-                "Summer",
-                "Mango season. Long lunches and afternoon naps.",
-              ],
-            ].map(([date, title, copy]) => (
+              {
+                index: "01",
+                months: "Jun – Sep",
+                title: "Monsoon",
+                copy: "Lush rain, mist over the hills, hot chulha tea and no plans.",
+                image: "/assets/showcase/season-monsoon.jpg",
+                alt: "Guests gathered warmly inside the glowing mud-house verandah under rain-soaked Mangalore tiles in monsoon",
+              },
+              {
+                index: "02",
+                months: "Oct – Feb",
+                title: "Winter",
+                copy: "Cool mornings, soft sun, and warm evening bonfires on the farm.",
+                image: "/assets/showcase/season-winter.jpg",
+                alt: "Hosts and guests gathering around a warm winter evening bonfire outside the thatched verandah",
+              },
+              {
+                index: "03",
+                months: "Mar – May",
+                title: "Summer",
+                copy: "Ripe Konkan mangoes, shaded verandahs, and long afternoon naps.",
+                image: "/assets/aistudio/image_5bfa00b0.png",
+                alt: "Wooden lounge chair under a shaded palm-thatch verandah roof surrounded by sunlit banana trees in summer",
+              },
+            ].map((season) => (
               <article
                 className="season-card"
-                key={title}
-                data-testid={`season-${title.toLowerCase()}-card`}
+                key={season.title}
+                data-testid={`season-${season.title.toLowerCase()}-card`}
               >
-                <span>{date}</span>
-                <h3>{title}</h3>
-                <p>{copy}</p>
+                <img
+                  src={season.image}
+                  alt={season.alt}
+                  loading="lazy"
+                />
+                <div className="season-card-panel">
+                  <div className="season-card-head">
+                    <div className="season-card-title-row">
+                      <span className="season-card-index">{season.index}</span>
+                      <h3>{season.title}</h3>
+                    </div>
+                    <span className="season-card-months">{season.months}</span>
+                  </div>
+                  <p>{season.copy}</p>
+                </div>
               </article>
             ))}
           </div>
@@ -556,11 +569,11 @@ export default function Home() {
                   allowFullScreen
                   data-testid="video-embed-1"
                 />
-                <span className="video-badge">
-                  <Play size={13} fill="currentColor" /> Film one
-                </span>
               </div>
               <div className="video-copy">
+                <span className="video-kicker">
+                  <Play size={11} fill="currentColor" aria-hidden="true" /> Film 01 · Restoration
+                </span>
                 <h3>How we restored our 100-year-old mud house</h3>
                 <p>
                   The full journey of turning an old mud house into a farm stay
@@ -578,11 +591,11 @@ export default function Home() {
                   allowFullScreen
                   data-testid="video-embed-2"
                 />
-                <span className="video-badge">
-                  <Play size={13} fill="currentColor" /> Film two
-                </span>
               </div>
               <div className="video-copy">
+                <span className="video-kicker">
+                  <Play size={11} fill="currentColor" aria-hidden="true" /> Film 02 · Farm Life
+                </span>
                 <h3>A day at the farm</h3>
                 <p>
                   The coconut and betel nut plantation, a chulha thali, and a
@@ -672,146 +685,17 @@ export default function Home() {
           </div>
         </section>
 
-        <section
-          className="experiences-section section-dark"
-          id="experiences"
-          data-testid="experiences-section"
-        >
-          <div className="page-width">
-            <div className="section-intro section-intro-light">
-              <div>
-                <p className="eyebrow eyebrow-light">Things to do</p>
-                <h2>
-                  What you can do here <em>(or nothing, that&apos;s fine too)</em>
-                </h2>
-              </div>
-            </div>
-            <div className="experience-grid">
-              {[
-                [
-                  Waves,
-                  "River-side walks",
-                  "Follow the stream and listen to the forest.",
-                ],
-                [
-                  TreePine,
-                  "See the farm",
-                  "See what is growing and what is ready to pick.",
-                ],
-                [
-                  Utensils,
-                  "Cook on the chulha",
-                  "Sit with us around the fire and learn Konkan cooking.",
-                ],
-                [
-                  Star,
-                  "Birds at sunrise",
-                  "Start slowly with a cup of tea and a clear sky.",
-                ],
-                [
-                  Coffee,
-                  "Chulha chai",
-                  "A small fire, a hot cup, and nowhere to go.",
-                ],
-              ].map(([Icon, title, copy], index) => {
-                const ExperienceIcon = Icon;
-                return (
-                  <article
-                    className={`experience-card experience-card-${index + 1}`}
-                    key={title as string}
-                    data-testid={`experience-card-${index + 1}`}
-                  >
-                    <ExperienceIcon size={25} />
-                    <h3>{title as string}</h3>
-                    <p>{copy as string}</p>
-                  </article>
-                );
-              })}
-            </div>
-          </div>
-        </section>
+        <ExperiencesCarousel />
 
         <section
           className="visit-section page-width"
           id="visit"
           data-testid="visit-section"
         >
-          <div className="visit-top-grid">
-            <div className="visit-copy">
-              <p className="eyebrow">Plan your visit</p>
-              <h2>
-                Planning a trip?
-                <br />
-                <em>Message us.</em>
-              </h2>
-              <p>
-                We are in Zolambe, Dodamarg (Sindhudurg), where the Sahyadri
-                hills meet Konkan. Quiet hours start at 10 PM.
-              </p>
-              <div className="visit-actions">
-                <a
-                  className="button button-terracotta"
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  data-testid="visit-book-button"
-                >
-                  Book your stay on WhatsApp <ArrowUpRight size={17} />
-                </a>
-                <a
-                  className="text-link"
-                  href={`tel:${phoneNumber}`}
-                  data-testid="visit-phone-link"
-                >
-                  <PhoneCall size={16} /> Call {phoneNumber}
-                </a>
-                <a
-                  className="text-link visit-share-link"
-                  href={shareWhatsAppUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <Share2 size={16} /> Share with friends on WhatsApp
-                </a>
-              </div>
-            </div>
-            <div className="contact-card" data-testid="contact-card">
-              <MapPin size={22} />
-              <p className="eyebrow">Visit</p>
-              <h3>How to reach us</h3>
-              <p>
-                Zolambe, Fanaswadi
-                <br />
-                Near Shree Dattmandir
-                <br />
-                Dodamarg, Sindhudurg
-                <br />
-                Maharashtra 416511
-              </p>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="contact-whatsapp"
-                data-testid="contact-whatsapp-link"
-              >
-                <WhatsAppIcon fill="currentColor" />
-                <span>Call / WhatsApp: {phoneNumber}</span>
-              </a>
-              <div className="contact-instagram-wrap">
-                <a
-                  href={instagramUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="contact-instagram"
-                  data-testid="contact-instagram-link"
-                >
-                  <Instagram size={15} />
-                  <span>Instagram: @bagayatdarfarmstay</span>
-                </a>
-              </div>
-            </div>
-          </div>
+          <BookingEnquiryForm
+            phoneNumber={phoneNumber}
+            instagramUrl={instagramUrl}
+          />
 
           <GoogleMapPanel />
         </section>

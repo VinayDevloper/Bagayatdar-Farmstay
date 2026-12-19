@@ -19,8 +19,6 @@ import {
 import {
   ArrowUpRight,
   Compass,
-  MapPin,
-  Navigation,
   Star,
 } from "lucide-react";
 
@@ -348,6 +346,13 @@ function ReviewMarqueeCard({
       data-testid={isDuplicate ? undefined : `review-card-${item.id}`}
       aria-hidden={isDuplicate || undefined}
     >
+      <div className="review-card-top">
+        <StarRow rating={item.rating} />
+        <span className="review-quote-mark" aria-hidden="true">
+          &ldquo;
+        </span>
+      </div>
+
       <blockquote className="review-quote">
         <p>{item.text}</p>
       </blockquote>
@@ -355,10 +360,10 @@ function ReviewMarqueeCard({
       <div className="review-author">
         <TestimonialAvatar name={item.authorName} index={index} />
         <div className="review-author-info">
-          <StarRow rating={item.rating} />
           <strong className="review-author-name">{item.authorName}</strong>
           <span className="review-meta">{item.stayLabel}</span>
         </div>
+        <span className="review-source-label">Google</span>
       </div>
     </article>
   );
@@ -578,39 +583,19 @@ export function GoogleMapPanel() {
         PLACE_SEARCH_QUERY
       )}`;
 
-  const displayAddress =
-    place?.formattedAddress ||
-    "Zolambe, Fanaswadi, Near Shree Dattmandir, Dodamarg, Sindhudurg, Maharashtra 416511";
-
   return (
     <div className="visit-map-panel" data-testid="visit-map-panel">
-      <div className="visit-map-topbar">
-        <div className="visit-map-heading-stack">
-          <span className="visit-map-eyebrow">Location · Zolambe, Dodamarg</span>
-          <div className="visit-map-heading">
-            <MapPin size={16} />
-            <span>{displayAddress}</span>
-          </div>
-        </div>
-        <div className="visit-map-actions">
-          <a
-            href={mapsOpenUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="map-secondary-link"
-          >
-            Open in Maps <ArrowUpRight size={14} />
-          </a>
-          <a
-            href={directionsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="map-action-link"
-            data-testid="map-directions-link"
-          >
-            <Navigation size={14} /> Get Directions
-          </a>
-        </div>
+      <div className="visit-map-header">
+        <h3>
+          Easy to reach, far enough
+          <br />
+          <em>away to feel peaceful.</em>
+        </h3>
+        <p>
+          Bagayatdar sits quietly in Zolambe village near Dodamarg — well
+          connected to Mopa Airport (GOX), Sawantwadi Road, and Thivim railway
+          stations.
+        </p>
       </div>
 
       <div className="visit-map-frame">
@@ -618,7 +603,7 @@ export function GoogleMapPanel() {
           <InteractiveMapCanvas place={place} />
         ) : status === "loading" && hasMapsApiKey ? (
           <div className="map-fallback-state">
-            <span>Loading interactive Konkan map…</span>
+            <span>Loading map…</span>
           </div>
         ) : (
           <iframe
@@ -630,36 +615,46 @@ export function GoogleMapPanel() {
             allowFullScreen
           />
         )}
+
+        <a
+          href={mapsOpenUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="map-floating-cta"
+          data-testid="map-directions-link"
+        >
+          <span>Open in Google Maps</span>
+          <ArrowUpRight size={15} />
+        </a>
       </div>
 
-      <div className="visit-map-footer-grid">
-        <div className="visit-map-meta-cell">
-          <span>Nearest Rail</span>
-          <strong>Sawantwadi Road &amp; Thivim</strong>
-        </div>
-        <div className="visit-map-meta-cell">
+      <div className="visit-map-landmarks">
+        <div className="visit-map-landmark">
           <span>Nearest Airport</span>
           <strong>Manohar Intl. (Mopa / GOX)</strong>
         </div>
-        <div className="visit-map-meta-cell">
-          <span>Timings</span>
-          <strong>Check-in 12 PM · Check-out 10 AM · Quiet hours 10 PM</strong>
+        <div className="visit-map-landmark">
+          <span>Nearest Rail</span>
+          <strong>Sawantwadi Road &amp; Thivim</strong>
         </div>
-      </div>
-
-      <div className="visit-map-help-strip">
-        <p>
-          Lost on the way?{" "}
-          <a href="tel:9420983371">Call</a> or{" "}
-          <a
-            href="https://wa.me/919420983371"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            WhatsApp us
-          </a>{" "}
-          and we will guide you.
-        </p>
+        <div className="visit-map-landmark">
+          <span>Route &amp; Help</span>
+          <div className="visit-map-landmark-links">
+            <a href={directionsUrl} target="_blank" rel="noopener noreferrer">
+              Get directions
+            </a>
+            <span aria-hidden="true">·</span>
+            <a href="tel:9420983371">Call</a>
+            <span aria-hidden="true">·</span>
+            <a
+              href="https://wa.me/919420983371"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   );
